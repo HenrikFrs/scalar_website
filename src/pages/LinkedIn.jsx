@@ -728,8 +728,7 @@ const Footer = () => (
               </span>
             </a>
             <p className="type-body text-body">
-              LinkedIn-Outreach für B2B: eine Monatsgebühr und ein Preis pro
-              Termin.
+              Pipeline zum Mitnehmen. Bezahlt wird pro Termin.
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-4 gap-y-2">
