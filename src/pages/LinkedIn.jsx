@@ -261,7 +261,7 @@ const systemSteps = [
     label: "Antwort in Minuten, nicht in Tagen",
     illustration: "reply",
     checklist: [
-      "Wir antworten innerhalb von 5 Minuten",
+      "Wir antworten innerhalb von 15 Minuten",
       "Jede Nachricht von einem echten Menschen geschrieben",
       "Nachfassen bis zu einem klaren Nein oder einem Termin im Kalender",
     ],
@@ -288,8 +288,8 @@ const systemVisuals = {
   reply: () => (
     <ReplyVisual
       names={["Antwort", "Rückmeldung", "Termin"]}
-      time="5 min"
-      label="Eine Antwort bekommt innerhalb von 5 Minuten eine Rückmeldung und wird zu einem gebuchten Termin"
+      time="15 min"
+      label="Eine Antwort bekommt innerhalb von 15 Minuten eine Rückmeldung und wird zu einem gebuchten Termin"
     />
   ),
 };
@@ -345,7 +345,7 @@ const systemDetails = {
       "Trotzdem lassen sich die meisten Unternehmen Zeit. Eine Untersuchung der Harvard Business Review unter mehr als 2.000 Unternehmen ergab eine durchschnittliche Reaktionszeit von 42 Stunden. Wer innerhalb einer Stunde reagierte, qualifizierte fast siebenmal so häufig einen Lead wie Unternehmen, die länger brauchten.",
     ],
     what: [
-      "Jede Antwort bekommt innerhalb von 5 Minuten eine Rückmeldung, solange das Interesse noch frisch ist",
+      "Jede Antwort bekommt innerhalb von 15 Minuten eine Rückmeldung, solange das Interesse noch frisch ist",
       "Jede Nachricht schreibt ein echter Mensch, in deinem Ton, nie ein Autoresponder",
       "Wir fassen nach, bis es ein klares Nein gibt oder ein Termin steht",
       "Termine landen direkt in deinem Kalender",
