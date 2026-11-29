@@ -8,6 +8,8 @@ import HeroGrid from "../components/HeroGrid";
 import { Section, SectionBorder, SectionHeader } from "../components/ui";
 import { CAL_SECTION_ID, CAL_URL } from "../lib/cal";
 import { SystemSteps } from "../components/System";
+import LiveReplies from "../components/LiveReplies";
+import { linkedinReplies } from "../data/linkedinReplies";
 import LinkedInROI, {
   FEE_PER_MEETING,
   REQUESTS_PER_PROFILE,
@@ -539,9 +541,9 @@ const Offer = () => {
     <Section id="angebot" ref={ref}>
       <SectionHeader
         eyebrow="Angebot"
-        title="Zwei Preise,"
-        accent="kein Kleingedrucktes"
-        description="Keine Setup-Gebühr, kein Quartal im Voraus, keine Garantie mit Sternchen. Eine Monatsgebühr für die Arbeit und ein Preis pro Termin, der wirklich stattfindet."
+        title="Du zahlst für Termine,"
+        accent="nicht für Versprechen"
+        description="Eine Monatsgebühr für die Software zum Einkaufspreis und eine Pipeline, die sich von selbst füllt, dazu ein Preis pro Termin, der wirklich stattfindet."
       />
       <div className="frame-body">
         <div
@@ -584,7 +586,7 @@ const faqs = [
   },
   {
     q: "Was kostet das?",
-    a: "Zwei Preise: eine Monatsgebühr für unsere Arbeit und die Software zum Einkaufspreis, dazu 150 € pro wahrgenommenem Termin. Eine Setup-Gebühr gibt es nicht, eine Vorauszahlung für ein Quartal auch nicht. Wie hoch die Monatsgebühr ist, hängt vom Paket ab und davon, wie viele Profile aus deinem Team kommen.",
+    a: "Zwei Preise: eine Monatsgebühr für die Software zum Einkaufspreis und unsere Arbeit, dazu 150 € pro wahrgenommenem Termin. Eine Setup-Gebühr gibt es nicht, eine Vorauszahlung für ein Quartal auch nicht. Wie hoch die Monatsgebühr ist, hängt vom Paket ab und davon, wie viele Profile aus deinem Team kommen.",
   },
   {
     q: "Gibt es eine Mindestlaufzeit?",
@@ -789,6 +791,16 @@ const LinkedIn = () => {
       <Onboarding />
       <LinkedInROI model={model} />
       <Offer />
+      <LiveReplies
+        replies={linkedinReplies}
+        eyebrow="Live-Antworten"
+        title="Was Entscheider"
+        accent="zurückschreiben"
+        description="Positive Antworten aus Live-Kampagnen, die wir für Kunden und für uns selbst fahren. So zitiert, wie sie geschrieben wurden, ohne Namen und Signaturen."
+        followUpLabel="Folgeantwort"
+        showAllLabel={(n) => `Alle ${n} Antworten zeigen`}
+        showFewerLabel="Weniger Antworten zeigen"
+      />
       <FAQ />
       <Footer />
     </>

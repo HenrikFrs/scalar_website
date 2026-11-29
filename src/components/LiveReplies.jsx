@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 // the same person. Names stay off the page until each sender has agreed
 // to be named. Order is strongest first, about three client replies per
 // Scalar one.
-const replies = [
+const defaultReplies = [
   { status: "Meeting booked", date: "Oct 22", role: "Law firm", text: ["This sounds like a promising platform that could help our business, and the team is very interested in learning more. Would you share a few time slots that work for you early next week?", "Monday 10am PT works for us.", "Just accepted. Looking forward to it!"] },
   { status: "Meeting request", date: "Oct 31", role: "CRO, robotics startup", text: "Intriguing email, Henrik. Good pitch. Happy to hear more. Let's talk Monday." },
   { status: "Meeting request", date: "Aug 5", role: "Founder, CFO services firm", text: "Thanks for reaching out! Very interested in learning more... how does later in August look for you?" },
@@ -85,7 +85,7 @@ const useColumns = () => {
   return cols;
 };
 
-const ReplyCard = ({ status, date, role, text }) => (
+const ReplyCard = ({ status, date, role, text, followUpLabel }) => (
   <figure className="border border-borderLight bg-background p-5 md:p-6 flex flex-col gap-4">
     <div className="flex items-center justify-between gap-4">
       <span className="inline-flex items-center gap-2 font-mono uppercase text-[11px] leading-none tracking-[0.08em] text-heading">
@@ -104,7 +104,7 @@ const ReplyCard = ({ status, date, role, text }) => (
           >
             {i > 0 && (
               <span className="font-mono text-[10px] leading-none uppercase tracking-[0.08em] text-muted">
-                Follow-up
+                {followUpLabel}
               </span>
             )}
             <blockquote className="type-body text-heading">{message}</blockquote>
@@ -118,7 +118,18 @@ const ReplyCard = ({ status, date, role, text }) => (
   </figure>
 );
 
-const LiveReplies = () => {
+// The cold email page uses the defaults; the German LinkedIn page passes
+// its own replies and copy
+const LiveReplies = ({
+  replies = defaultReplies,
+  eyebrow = "Live Replies",
+  title = "What prospects write back",
+  accent = "to our emails",
+  description = "Positive replies from campaigns we run for clients and for ourselves. Quoted as written, with names and signatures removed.",
+  followUpLabel = "Follow-up",
+  showAllLabel = (n) => `Show all ${n} replies`,
+  showFewerLabel = "Show fewer replies",
+}) => {
   const sectionRef = useRef(null);
   const wallRef = useRef(null);
   const cols = useColumns();
@@ -184,10 +195,10 @@ const LiveReplies = () => {
     <Section id="replies" ref={sectionRef}>
       <SectionHeader
         className="lr-header"
-        eyebrow="Live Replies"
-        title="What prospects write back"
-        accent="to our emails"
-        description="Positive replies from campaigns we run for clients and for ourselves. Quoted as written, with names and signatures removed."
+        eyebrow={eyebrow}
+        title={title}
+        accent={accent}
+        description={description}
       />
       <div className="frame-body">
         <div ref={wallRef} className="flex gap-4 items-start">
@@ -195,7 +206,7 @@ const LiveReplies = () => {
             <div key={c} className="flex-1 min-w-0 flex flex-col gap-4">
               {col.map(({ i, ...reply }) => (
                 <div key={i} data-i={i} className="reply-card">
-                  <ReplyCard {...reply} />
+                  <ReplyCard {...reply} followUpLabel={followUpLabel} />
                 </div>
               ))}
             </div>
@@ -210,7 +221,7 @@ const LiveReplies = () => {
               aria-expanded={expanded}
               onClick={expanded ? collapse : () => setExpanded(true)}
             >
-              {expanded ? "Show fewer replies" : `Show all ${replies.length} replies`}
+              {expanded ? showFewerLabel : showAllLabel(replies.length)}
             </button>
           </div>
         )}
