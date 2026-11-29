@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Check, Info, Minus, Plus } from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
 import { Navbar, MagneticButton } from "../components/Header";
 import { CalEmbed, FooterLink } from "../components/Footer";
 import HeroGrid from "../components/HeroGrid";
@@ -9,8 +9,12 @@ import { Section, SectionBorder, SectionHeader } from "../components/ui";
 import { CAL_SECTION_ID, CAL_URL } from "../lib/cal";
 import { SystemSteps } from "../components/System";
 import LinkedInROI, {
+  FEE_PER_MEETING,
+  REQUESTS_PER_PROFILE,
+  TIERS,
   fmtInt,
   fmtMoney,
+  heyreachPerSender,
   useLinkedInModel,
 } from "../components/LinkedInROI";
 import {
@@ -60,6 +64,58 @@ const useReveal = (ref) => {
   }, [ref]);
 };
 
+// Selected clients, shown as muted logos at the bottom of the hero.
+// Logos live in public/clients and are toned down to one muted grey.
+// `light` marks a white logo, which is darkened first. A client without a
+// logo file yet shows its name instead
+const clients = [
+  { name: "StrongSuit", logo: "clients/strongsuit.svg", height: "h-7 md:h-8" },
+  { name: "Count", logo: "clients/count.png", height: "h-7 md:h-8" },
+  {
+    name: "Kontaktkompass",
+    logo: "clients/kontaktkompass.svg",
+    height: "h-12 md:h-14",
+    light: true,
+  },
+  { name: "Ronin", logo: "clients/ronin.png", height: "h-6 md:h-7" },
+];
+
+// Sits at the bottom of the hero so it reads as part of it: the same boxes
+// as the page's other grids, filled with the page colour so the hero grid
+// only shows above them. The section rule closes them off below
+const ClientLogos = () => (
+  <div className="relative z-10 bg-background border-t border-borderLight">
+    <p className="ui-label text-muted text-center py-6 md:py-8">
+      Ausgewählte Kunden
+    </p>
+    <ul className="grid grid-cols-2 md:grid-cols-4 border-t border-borderLight [&>li]:border-borderLight [&>li:nth-child(odd)]:border-r md:[&>li]:border-r md:[&>li:last-child]:border-r-0 [&>li:nth-child(-n+2)]:border-b md:[&>li:nth-child(-n+2)]:border-b-0">
+      {clients.map(({ name, logo, height, light }) => (
+        <li
+          key={name}
+          className="h-20 md:h-28 flex items-center justify-center px-4"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}${logo}`}
+            alt={name}
+            className={`client-logo ${light ? "is-light" : ""} ${height} w-auto max-w-full`}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+// The hero grid fades out around the headline. The hero is taller than the
+// first screen (the client logos sit below it), so the fade is centred on
+// the first screen rather than on the whole hero, leaving the grid fully
+// visible between the button and the logos. Sizes match the default fade
+const FIRST_SCREEN = "(100svh - 73px)";
+const HERO_GRID_FADE = `radial-gradient(ellipse 60% calc(${FIRST_SCREEN} * 0.62) at 50% calc(${FIRST_SCREEN} / 2), transparent 40%, #000 100%)`;
+const HERO_GRID_MASK = {
+  maskImage: HERO_GRID_FADE,
+  WebkitMaskImage: HERO_GRID_FADE,
+};
+
 const Hero = () => {
   const ref = useRef(null);
 
@@ -80,9 +136,10 @@ const Hero = () => {
   return (
     <section ref={ref} className="pt-[66px] md:pt-[73px]">
       <div className="shell">
-        <div className="frame relative overflow-hidden min-h-[calc(100svh-66px)] md:min-h-[calc(100svh-73px)] flex">
-          <HeroGrid />
-          <div className="relative z-10 w-full flex flex-col items-center justify-center text-center px-[var(--ci)] py-20">
+        <div className="frame relative overflow-hidden flex flex-col">
+          <HeroGrid style={HERO_GRID_MASK} />
+          {/* Fills the first screen, so the client logos below only show on scroll */}
+          <div className="relative z-10 w-full min-h-[calc(100svh-66px)] md:min-h-[calc(100svh-73px)] flex flex-col items-center justify-center text-center px-[var(--ci)] py-20">
             <span className="hero-element pill-tag mb-6">
               Für Sales-Teams im DACH-Raum
             </span>
@@ -94,9 +151,9 @@ const Hero = () => {
             </h1>
 
             <p className="hero-element mt-6 type-lead text-body max-w-xl">
-              100% Done-For-You. Wir finden die Entscheider, starten die
-              Gespräche, fassen nach und buchen warme Leads in deinen Kalender.
-              Dein Sales-Team hält nur die Meetings.
+              Wir finden die Entscheider, starten die Gespräche, fassen nach und
+              buchen warme Leads in deinen Kalender. Dein Sales-Team hält nur
+              die Meetings.
             </p>
 
             <MagneticButton
@@ -107,6 +164,7 @@ const Hero = () => {
               Strategiegespräch buchen
             </MagneticButton>
           </div>
+          <ClientLogos />
         </div>
       </div>
       <SectionBorder />
@@ -123,16 +181,16 @@ const onboarding = [
       "Zehn Minuten. Du sagst uns, an wen du verkaufst, was du verkaufst und welche Bestandskunden wir ausschließen sollen.",
   },
   {
-    day: "Tag 5–7",
-    title: "Im Onboarding-Call freigeben",
+    day: "Tag 7",
+    title: "Freigeben und live gehen",
     description:
-      "Wir bringen alles fertig mit: optimierte Profile, geprüfte Zielliste und die ersten Nachrichten. Du liest, gibst Feedback und gibst frei.",
+      "Im Onboarding-Call gehen wir alles gemeinsam durch: optimierte Profile, geprüfte Zielliste und die ersten Varianten. Nach deiner Freigabe gehen die Kampagnen live und wir beginnen, die Varianten zu validieren.",
   },
   {
-    day: "Tag 7",
-    title: "Live gehen",
+    day: "Tag 30",
+    title: "Den Sieger ausbauen",
     description:
-      "Nach der Freigabe starten die Kampagnen an Tag 7. Ab dann landen Termine in deinem Kalender.",
+      "Die beste Variante steht fest und bekommt ab jetzt den Großteil des Volumens. Mit dem Rest testen wir neue Varianten, die sie schlagen sollen.",
   },
 ];
 
@@ -152,17 +210,12 @@ const Onboarding = () => {
         <div data-reveal className="box-grid">
           {onboarding.map((step) => (
             <div key={step.day} className="p-6 md:p-8 flex flex-col gap-2">
-              <span className="type-stat text-foreground mb-6">
-                {step.day}
-              </span>
+              <span className="type-stat text-foreground mb-6">{step.day}</span>
               <p className="type-title-lg text-heading">{step.title}</p>
               <p className="type-body text-body">{step.description}</p>
             </div>
           ))}
         </div>
-        <p data-reveal className="mt-6 type-body text-muted text-center">
-          Kein Retainer. Danach kommst du nur noch zu den Terminen.
-        </p>
       </div>
     </Section>
   );
@@ -322,122 +375,194 @@ const System = () => (
   </Section>
 );
 
-// A column of checked points under a small label
-const OfferGroup = ({ label, items }) => (
-  <div className="flex flex-col gap-5 p-6 md:p-8">
-    <span className="ui-label text-muted">{label}</span>
-    <ul className="flex flex-col gap-3.5">
-      {items.map((item, i) => (
-        <li key={i} className="type-body text-body flex gap-3">
-          <Check
-            size={16}
-            strokeWidth={1.75}
-            className="mt-1 flex-shrink-0 text-brand"
-          />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
+// What changes between the tiers, besides the profiles
+const tierDetails = {
+  solo: {
+    summary: "Der Einstieg, um dein Angebot zu validieren.",
+    features: ["Cold Email nach der Validierung als Add-on"],
+  },
+  growth: {
+    summary: "Dreimal so viele Tests, schneller zum Gewinner.",
+    features: ["Cold Email nach der Validierung als Add-on"],
+  },
+  scale: {
+    summary: "Der ganze Markt, ohne Grenzen beim Volumen.",
+    features: ["Cold Email nach der Validierung als Add-on"],
+  },
+};
+
+// Included in every tier
+const sharedDeliverables = [
+  "Alle Profile optimiert: Headline, Info-Bereich und Banner",
+  "Marktrecherche aus deinen Sales Calls und Social Media",
+  "Jede Nachricht personalisiert, für maximale Relevanz",
+  "Kontakte aus aktuellen Signalen, jeder gegen dein Idealkundenprofil geprüft",
+  "Antwort innerhalb von 15 Minuten, immer von einem echten Menschen",
+  "Mindestens fünfmal Nachfassen, sobald jemand Interesse zeigt",
+  "Termine direkt in deinem Kalender, mit Erinnerungen",
+  "Varianten, Zielgruppen und Signale jede Woche ausgewertet und nachgeschärft",
+  "Täglich per Slack erreichbar",
+  "Wöchentlicher Report",
+  "Monatliches Strategiegespräch",
+];
+
+// Each variant gets this many connection requests before it is judged.
+// Once a winner stands, it gets most of the volume and this share goes to
+// new variants trying to beat it
+const REQUESTS_PER_VARIANT = 500;
+const CHALLENGER_SHARE = 0.3;
+
+const CheckItem = ({ children }) => (
+  <li className="type-body text-body flex gap-3">
+    <Check
+      size={16}
+      strokeWidth={1.75}
+      className="mt-1 flex-shrink-0 text-brand"
+    />
+    <span>{children}</span>
+  </li>
 );
 
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const TierCard = ({ tier }) => {
+  const details = tierDetails[tier.key];
+  const recommended = tier.key === "growth";
+  // Scale has no fixed number of profiles: volume and price are custom
+  const custom = tier.profiles === null;
 
-// Each message variant runs on two profiles
-const MESSAGE_VARIANT_PER_PROFILES = 2;
+  const requests = custom ? null : tier.profiles * REQUESTS_PER_PROFILE;
+  const variants = custom ? null : Math.round(requests / REQUESTS_PER_VARIANT);
+  const challengers = custom
+    ? null
+    : Math.max(
+        1,
+        Math.round((requests * CHALLENGER_SHARE) / REQUESTS_PER_VARIANT),
+      );
 
-const Offer = ({ model }) => {
+  // Lowest base: every profile comes from the client's team
+  const fromPrice = tier.showPrice
+    ? tier.workFee + tier.profiles * heyreachPerSender(tier.profiles)
+    : null;
+
+  const stats = [
+    { label: "Profile", value: custom ? "Individuell" : tier.profiles },
+    // Connection requests sent across all profiles
+    {
+      label: "Vernetzungsanfragen / Monat",
+      value: custom ? "Individuell" : fmtInt(requests),
+    },
+  ];
+
+  return (
+    <div
+      className={`relative flex flex-col p-6 md:p-8 ${
+        recommended
+          ? "bg-surface2 outline outline-1 outline-brand -outline-offset-1"
+          : ""
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <p className="type-title-lg text-heading">{tier.name}</p>
+        {recommended && <span className="pill-tag">Empfohlen</span>}
+      </div>
+      <p className="mt-2 type-body text-body">{details.summary}</p>
+
+      <div className="mt-8">
+        {!tier.showPrice ? (
+          <p className="type-stat text-heading">Auf Anfrage</p>
+        ) : (
+          <p className="type-stat text-heading tabular-nums">
+            <span className="type-small text-muted mr-1.5">ab</span>
+            {fmtMoney(fromPrice)}
+            <span className="type-small text-muted ml-1.5">/ Monat</span>
+          </p>
+        )}
+        <p className="mt-2 type-small text-body">
+          + <span className="text-heading">{fmtMoney(FEE_PER_MEETING)}</span>{" "}
+          pro wahrgenommenem Termin
+        </p>
+        <p className="mt-1 type-small text-muted">
+          Mindestlaufzeit {tier.minTerm} Monate
+        </p>
+      </div>
+
+      <div className="mt-8 grid grid-cols-[1fr_2fr] border-y border-borderLight divide-x divide-borderLight">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="py-4 px-3 first:pl-0 flex flex-col gap-1"
+          >
+            <span className="type-title text-heading tabular-nums">
+              {stat.value}
+            </span>
+            <span className="type-small text-muted">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <ul className="mt-8 flex flex-col gap-3.5 flex-1">
+        <CheckItem>
+          {custom
+            ? "So viele neue Varianten pro Monat, wie dein Volumen hergibt"
+            : `~${fmtInt(variants)} neue Varianten pro Monat getestet`}
+          : Zielgruppe, Signal, Angebot oder Nachricht
+        </CheckItem>
+        <CheckItem>
+          Sobald ein Sieger feststeht, bekommt er den Großteil des Volumens.{" "}
+          {custom
+            ? "Neue Varianten versuchen laufend"
+            : challengers === 1
+              ? "1 neue Variante pro Monat versucht"
+              : `${challengers} neue Varianten pro Monat versuchen`}
+          , ihn zu schlagen
+        </CheckItem>
+        {details.features.map((item) => (
+          <CheckItem key={item}>{item}</CheckItem>
+        ))}
+      </ul>
+
+      <MagneticButton
+        variant={recommended ? "primary" : "secondary"}
+        className="mt-8 w-full"
+        onClick={scrollToBooking}
+      >
+        {custom ? "Gespräch vereinbaren" : "Strategiegespräch buchen"}
+      </MagneticButton>
+    </div>
+  );
+};
+
+const Offer = () => {
   const ref = useRef(null);
   useReveal(ref);
-  const {
-    profiles,
-    ownUsed,
-    rentedProfiles,
-    requests,
-    feePerMeeting,
-    toolCost,
-    setup,
-  } = model;
-
-  // Own profiles get optimised, missing ones we provide
-  const profileSetup = [
-    ownUsed > 0 &&
-      `${plural(ownUsed, "eigenes Profil", "eigene Profile")} optimiert (Headline, Info-Bereich und Banner)`,
-    rentedProfiles > 0 &&
-      `${plural(rentedProfiles, "Profil", "Profile")} von uns gestellt`,
-  ]
-    .filter(Boolean)
-    .join(", ");
-
-  // One message variant per two profiles, tested against each other
-  const variants = Math.ceil(profiles / MESSAGE_VARIANT_PER_PROFILES);
-
-  // Sized to the settings in the ROI calculator, in the order they happen
-  const included = [
-    <>
-      <span className="text-heading">Setup in 7 Tagen:</span> {profileSetup}
-    </>,
-    <>
-      <span className="text-heading">
-        {plural(variants, "Nachrichtenvariante", "Nachrichtenvarianten")}
-      </span>{" "}
-      im Test gegeneinander
-    </>,
-    <>
-      <span className="text-heading">
-        Kontaktliste mit {fmtInt(requests)} Entscheidern
-      </span>{" "}
-      im Monat, aus aktuellen Signalen und passend zu deinem Idealkundenprofil
-    </>,
-    <>
-      <span className="text-heading">
-        {fmtInt(requests)} Vernetzungsanfragen
-      </span>{" "}
-      im Monat über {plural(profiles, "Profil", "Profile")}
-    </>,
-    "Wir übernehmen alles: Antworten in 5 Minuten und Nachfassen bis zum Termin",
-    "Du kommst nur noch zu den Terminen",
-  ];
-
-  // Two prices only: a monthly fee for software and profiles, with the
-  // setup folded into the first month, and the fee per meeting
-  const terms = [
-    <>
-      Software und Profile:{" "}
-      <span className="text-heading">{fmtMoney(setup + toolCost)}</span> im
-      ersten Monat inklusive Setup, danach{" "}
-      <span className="text-heading">{fmtMoney(toolCost)}</span> im Monat
-    </>,
-    <>
-      Dazu <span className="text-heading">{fmtMoney(feePerMeeting)}</span> pro
-      wahrgenommenem Termin
-    </>,
-    "Kein Retainer, monatlich kündbar",
-  ];
 
   return (
     <Section id="angebot" ref={ref}>
       <SectionHeader
         eyebrow="Angebot"
-        title="Ein Angebot,"
-        accent="ohne Retainer"
-        description="Eine Monatsgebühr für Software und Profile, dazu ein Preis pro Termin, der tatsächlich stattfindet."
+        title="Zwei Preise,"
+        accent="kein Kleingedrucktes"
+        description="Keine Setup-Gebühr, kein Quartal im Voraus, keine Garantie mit Sternchen. Eine Monatsgebühr für die Arbeit und ein Preis pro Termin, der wirklich stattfindet."
       />
       <div className="frame-body">
         <div
           data-reveal
-          className="flex items-center justify-center text-center gap-2.5 mb-4"
+          className="border border-borderLight w-full p-6 md:p-8"
         >
-          <Info size={15} className="flex-shrink-0 text-brand" />
-          <p className="type-small text-heading">
-            Alle Zahlen basieren auf deinen Einstellungen im ROI-Rechner oben.
-          </p>
+          <span className="ui-label text-muted">In jedem Paket</span>
+          <ul className="mt-5 md:columns-2 gap-x-8 -mb-3.5 [&>li]:mb-3.5 [&>li]:break-inside-avoid">
+            {sharedDeliverables.map((item) => (
+              <CheckItem key={item}>{item}</CheckItem>
+            ))}
+          </ul>
         </div>
-        <div data-reveal className="border border-borderLight w-full">
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-borderLight">
-            <OfferGroup label="Was du bekommst" items={included} />
-            <OfferGroup label="So funktioniert es" items={terms} />
-          </div>
+
+        <div
+          data-reveal
+          className="mt-6 border border-borderLight w-full grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-borderLight"
+        >
+          {TIERS.map((tier) => (
+            <TierCard key={tier.key} tier={tier} />
+          ))}
         </div>
       </div>
     </Section>
@@ -459,7 +584,19 @@ const faqs = [
   },
   {
     q: "Was kostet das?",
-    a: "Du zahlst eine Monatsgebühr für Software und Profile und einen Preis pro wahrgenommenem Termin. Der erste Monat ist höher, weil er das Setup enthält. Wie hoch der Preis pro Termin ist, hängt von deinem Zielmarkt und deiner Dealgröße ab. Die genauen Zahlen legen wir gemeinsam im Strategiegespräch fest.",
+    a: "Zwei Preise: eine Monatsgebühr für unsere Arbeit und die Software zum Einkaufspreis, dazu 150 € pro wahrgenommenem Termin. Eine Setup-Gebühr gibt es nicht, eine Vorauszahlung für ein Quartal auch nicht. Wie hoch die Monatsgebühr ist, hängt vom Paket ab und davon, wie viele Profile aus deinem Team kommen.",
+  },
+  {
+    q: "Gibt es eine Mindestlaufzeit?",
+    a: "Ja, zwei Monate, im Paket Scale drei. So lange dauert der erste vollständige Testzyklus: Alle Ansätze sind getestet und der beste steht fest. Danach ist die Zusammenarbeit monatlich kündbar.",
+  },
+  {
+    q: "Warum gibt es keine Termingarantie?",
+    a: "Weil das Preismodell sie überflüssig macht. Du zahlst nie im Voraus für Termine, die noch nicht stattgefunden haben. Findet kein Termin statt, zahlst du dafür auch nichts.",
+  },
+  {
+    q: "Was gehört am Ende mir?",
+    a: "Alles: die optimierten Profile, die Kontaktlisten und alle Nachrichten. Auch wenn wir die Zusammenarbeit beenden.",
   },
   {
     q: "Was zählt als qualifizierter Termin?",
@@ -589,7 +726,8 @@ const Footer = () => (
               </span>
             </a>
             <p className="type-body text-body">
-              LinkedIn-Outreach für B2B, abgerechnet pro Termin.
+              LinkedIn-Outreach für B2B: eine Monatsgebühr und ein Preis pro
+              Termin.
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-4 gap-y-2">
@@ -650,7 +788,7 @@ const LinkedIn = () => {
       <System />
       <Onboarding />
       <LinkedInROI model={model} />
-      <Offer model={model} />
+      <Offer />
       <FAQ />
       <Footer />
     </>

@@ -164,6 +164,16 @@
     }
   }
 
+  /* Client logos in one muted tone, whatever their own colours. White
+     logos (.is-light) are turned dark first */
+  .client-logo {
+    filter: grayscale(1);
+    opacity: 0.5;
+  }
+  .client-logo.is-light {
+    filter: brightness(0);
+  }
+
   /* One outlined box split into three cells; transparent, so the page and its grain show through */
   .box-grid {
     @apply grid grid-cols-1 md:grid-cols-3 border border-borderLight divide-y md:divide-y-0 md:divide-x divide-borderLight;

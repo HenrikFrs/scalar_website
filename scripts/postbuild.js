@@ -27,7 +27,7 @@ page = replaceOnce(
   page,
   "<title>Scalar</title>",
   `<title>Scalar | LinkedIn-Outreach für B2B im DACH-Raum</title>
-    <meta name="description" content="Neue Kundengespräche über LinkedIn, ohne Retainer: Wir übernehmen Zielgruppe, Nachrichten und Antworten. Abgerechnet wird pro wahrgenommenem Termin." />`,
+    <meta name="description" content="Neue Kundengespräche über LinkedIn, ohne Setup-Gebühr: Wir übernehmen Profile, Zielgruppe, Nachrichten und Antworten. Eine Monatsgebühr plus ein Preis pro wahrgenommenem Termin." />`,
 );
 
 mkdirSync("dist/linkedin", { recursive: true });
