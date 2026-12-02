@@ -7,10 +7,10 @@ const linkColumns = [
   {
     title: "Explore",
     links: [
-      { label: "How it works", href: "/#system" },
-      { label: "Process", href: "/#process" },
-      { label: "FAQ", href: "/#faq" },
-      { label: "LinkedIn Outreach", href: "/linkedin" },
+      { label: "How it works", href: "/cold-email#system" },
+      { label: "Process", href: "/cold-email#process" },
+      { label: "FAQ", href: "/cold-email#faq" },
+      { label: "LinkedIn Outreach", href: "/en" },
     ],
   },
   {
@@ -18,6 +18,7 @@ const linkColumns = [
     links: [
       { label: "Imprint", href: "/imprint" },
       { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms", href: "/terms" },
     ],
   },
   {
@@ -130,7 +131,7 @@ const Footer = () => (
       <div className="rounded-[8px] border border-borderLight p-4 md:p-8 flex flex-col gap-10 md:min-h-[280px] justify-between">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
           <div className="flex flex-col gap-6 md:w-80">
-            <a href="/" className="flex items-center gap-2 w-fit">
+            <a href="/cold-email" className="flex items-center gap-2 w-fit">
               <img
                 src={`${import.meta.env.BASE_URL}logo18-white.svg`}
                 alt="Scalar logo"

@@ -8,9 +8,9 @@ gsap.registerPlugin(ScrollTrigger);
 const testimonials = [
   {
     highlight:
-      "Henrik knows how to build scalable automations — especially when it comes to the interplay between outbound tools and CRM systems.",
-    author: "Patrick Perner",
-    role: "Co-Founder, Founder Sales",
+      "Henrik and Scalar supported a recent digital campaign for our firm, targeting a specific segment of professional services firms. We found him to be tech-savvy, proactive, flexible, and communicative. He truly cares about client success, and his service provides good results-based value for money.",
+    author: "Tony Cord",
+    role: "Head of Corporate Development, Count",
   },
   {
     highlight:
@@ -20,9 +20,9 @@ const testimonials = [
   },
   {
     highlight:
-      "Henrik was great - attentive, good clear communications, fast turnaround, high quality.",
-    author: "Gordon Grant",
-    role: "Co-Founder, Secondcity AI",
+      "Henrik knows how to build scalable automations — especially when it comes to the interplay between outbound tools and CRM systems.",
+    author: "Patrick Perner",
+    role: "Co-Founder, Founder Sales",
   },
 ];
 
@@ -32,12 +32,18 @@ const TestimonialCard = ({ highlight, author, role }) => (
 
     <div className="mt-auto pt-6">
       <p className="type-small font-medium text-heading">{author}</p>
-      <p className="type-small text-muted">{role}</p>
+      {role && <p className="type-small text-muted">{role}</p>}
     </div>
   </div>
 );
 
-const Testimonials = () => {
+// The header can be passed in, so the German page can use German copy.
+// The quotes themselves stay as the clients wrote them
+const Testimonials = ({
+  eyebrow = "Testimonials",
+  title = "Our clients get results and",
+  accent = "enjoy the process",
+}) => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -72,9 +78,9 @@ const Testimonials = () => {
     <Section id="testimonials" ref={sectionRef}>
       <SectionHeader
         className="test-header"
-        eyebrow="Testimonials"
-        title="Our clients get results and"
-        accent="enjoy the process"
+        eyebrow={eyebrow}
+        title={title}
+        accent={accent}
       />
 
       <div className="frame-body">

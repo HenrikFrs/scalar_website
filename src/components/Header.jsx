@@ -28,19 +28,22 @@ export const MagneticButton = ({
   );
 };
 
+// Links of the archived cold email page at /cold-email
 const defaultNavLinks = [
-  { label: "How it works", href: "/#system" },
-  { label: "Process", href: "/#process" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "How it works", href: "/cold-email#system" },
+  { label: "Process", href: "/cold-email#process" },
+  { label: "FAQ", href: "/cold-email#faq" },
 ];
 
 const NAV_MIDPOINT = 36; // Half the 73px bar: where it switches over a dark section
 
-// The LinkedIn page passes its own links, CTA and home link
+// The main site passes its own links, CTA, home link and a language
+// switch ({ label, title, href }); the defaults are the cold email page's
 export const Navbar = ({
   links = defaultNavLinks,
   ctaLabel = "Schedule a call",
-  homeHref = "/",
+  homeHref = "/cold-email",
+  langSwitch,
 }) => {
   const [overDark, setOverDark] = useState(false);
   const { pathname } = useLocation();
@@ -108,13 +111,25 @@ export const Navbar = ({
             ))}
           </div>
 
-          <MagneticButton
-            variant="primary"
-            className="h-9 px-[15px] text-[13.5px] md:h-[41px] md:px-5 md:text-[14px] justify-self-end"
-            onClick={openCal}
-          >
-            {ctaLabel}
-          </MagneticButton>
+          <div className="justify-self-end flex items-center gap-4 md:gap-6">
+            {langSwitch && (
+              <a
+                href={langSwitch.href}
+                title={langSwitch.title}
+                aria-label={langSwitch.title}
+                className="ui-label text-body transition-[color,transform] duration-200 hover:text-brand hover:-translate-y-px"
+              >
+                {langSwitch.label}
+              </a>
+            )}
+            <MagneticButton
+              variant="primary"
+              className="h-9 px-[15px] text-[13.5px] md:h-[41px] md:px-5 md:text-[14px]"
+              onClick={openCal}
+            >
+              {ctaLabel}
+            </MagneticButton>
+          </div>
         </div>
       </nav>
       {/* Bottom edge: runs past the column, nearly the full screen width */}

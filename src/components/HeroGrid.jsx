@@ -10,6 +10,9 @@ const GAP_RATIO = 0.09375; // Space between a line end and the intersection, sca
 const LINE = "var(--guide)"; // Grid line colour follows the theme
 const DOT_A = "#2563EB"; // Brand blue
 const DOT_B = "#F96D57"; // Coral
+// Dot size as a share of the cell, as on the LinkedIn banners (4px at an
+// 84px cell). Smaller dots all but vanish on a white background
+const DOT_RATIO = 4 / 84;
 
 // Stable pseudo-random numbers, so dot timings don't change between renders
 const rand = (n) => {
@@ -17,7 +20,12 @@ const rand = (n) => {
   return x - Math.floor(x);
 };
 
-const HeroGrid = ({ className = "", pitch = PITCH, dotSize = 2, style }) => {
+const HeroGrid = ({
+  className = "",
+  pitch = PITCH,
+  dotSize = Math.round(pitch * DOT_RATIO),
+  style,
+}) => {
   const GAP = pitch * GAP_RATIO;
   const ref = useRef(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
