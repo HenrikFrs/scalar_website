@@ -6,10 +6,10 @@ import React, { useEffect, useRef, useState } from "react";
 // the headline. It is drawn at real pixel size so the cells keep their size however
 // tall the hero is.
 const PITCH = 88; // Default cell size in px (the reference uses 71)
-// Smaller cells on phones, so a narrow hero still shows a field of dots
-// rather than three columns
-const PITCH_NARROW = 56;
-const NARROW_WIDTH = 640; // Below this grid width, PITCH_NARROW applies
+// On phones the cells are sized to the width, so exactly five columns of
+// dots fit, centred, with half a cell of margin on each side
+const NARROW_COLUMNS = 5;
+const NARROW_WIDTH = 640; // Below this grid width, NARROW_COLUMNS applies
 const GAP_RATIO = 0.09375; // Space between a line end and the intersection, scaled with the cell like the reference (6.656 / 71)
 const LINE = "var(--guide)"; // Grid line colour follows the theme
 const DOT_A = "#2563EB"; // Brand blue
@@ -29,7 +29,10 @@ const HeroGrid = ({ className = "", pitch: pitchProp, dotSize: dotProp, style })
   const [size, setSize] = useState({ w: 0, h: 0 });
   // An explicit pitch wins; otherwise the cell size follows the grid width
   const pitch =
-    pitchProp ?? (size.w && size.w < NARROW_WIDTH ? PITCH_NARROW : PITCH);
+    pitchProp ??
+    (size.w && size.w < NARROW_WIDTH
+      ? Math.round(size.w / NARROW_COLUMNS) // Whole pixels keep the lines crisp
+      : PITCH);
   const dotSize = dotProp ?? Math.max(2, Math.round(pitch * DOT_RATIO));
   const GAP = pitch * GAP_RATIO;
 
