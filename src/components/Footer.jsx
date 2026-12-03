@@ -10,7 +10,7 @@ const linkColumns = [
       { label: "How it works", href: "/cold-email#system" },
       { label: "Process", href: "/cold-email#process" },
       { label: "FAQ", href: "/cold-email#faq" },
-      { label: "LinkedIn Outreach", href: "/en" },
+      { label: "Main page", href: "/" },
     ],
   },
   {

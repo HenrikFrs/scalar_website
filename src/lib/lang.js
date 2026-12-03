@@ -1,21 +1,18 @@
 import { useLocation } from "react-router-dom";
 
-// The site is German by default; English lives under /en, plus /terms
-// (the English AGB). /cold-email is an English page kept for later.
+// The site is English by default; German lives under /de, plus /agb (the
+// German terms)
 export const langOf = (pathname) =>
-  pathname === "/en" ||
-  pathname.startsWith("/en/") ||
-  pathname === "/terms" ||
-  pathname.startsWith("/cold-email")
-    ? "en"
-    : "de";
+  pathname === "/de" || pathname.startsWith("/de/") || pathname === "/agb"
+    ? "de"
+    : "en";
 
 export const useLang = () => langOf(useLocation().pathname);
 
 // The same page in the other language. Pages that exist in only one
 // language switch to the other language's home page
 const PAIRS = [
-  ["/", "/en"],
+  ["/de", "/"],
   ["/agb", "/terms"],
 ];
 export const otherLangPath = (pathname) => {
@@ -23,5 +20,5 @@ export const otherLangPath = (pathname) => {
     if (pathname === de) return en;
     if (pathname === en) return de;
   }
-  return langOf(pathname) === "en" ? "/" : "/en";
+  return langOf(pathname) === "en" ? "/de" : "/";
 };

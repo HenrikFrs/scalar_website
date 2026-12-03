@@ -1,9 +1,9 @@
-// GitHub Pages only serves files that exist, so a direct visit to /en or
+// GitHub Pages only serves files that exist, so a direct visit to /de or
 // /terms would get 404.html (a 404 status Google won't index) before the
 // redirect back to the app. Writing a real dist/<route>/index.html for each
 // route serves the page directly, with its language and title in the HTML.
-// The main page (/) is German and light already in index.html; here it only
-// gets its title and description.
+// The main page (/) is English and light already in index.html; here it
+// only gets its title and description.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const html = readFileSync("dist/index.html", "utf8");
@@ -16,14 +16,14 @@ const replaceOnce = (source, from, to) => {
 };
 
 const DESCRIPTION = {
-  de: "Neue Kundengespräche über LinkedIn, ohne Setup-Gebühr: Wir übernehmen Profile, Zielgruppe, Nachrichten und Antworten. Eine Monatsgebühr plus ein Preis pro wahrgenommenem Termin.",
-  en: "New sales conversations through LinkedIn, with no setup fee: we handle profiles, targeting, messages and replies. A monthly fee plus a price per attended meeting.",
+  de: "Neue Kundengespräche per Cold Email: Wir übernehmen Versand-Infrastruktur, Zielgruppe, Nachrichten und Antworten. Du zahlst pro wahrgenommenem Termin, dazu die Technik zum Einkaufspreis.",
+  en: "New sales conversations through cold email: we handle sending infrastructure, targeting, messages and replies. You pay per attended meeting, plus the tech at cost.",
 };
 
 // route ("" is the main page) → language and title
 const ROUTES = [
-  ["", "de", "Scalar | LinkedIn-Outreach für B2B im DACH-Raum"],
-  ["en", "en", "Scalar | LinkedIn outreach for B2B in the DACH region"],
+  ["", "en", "Scalar | Cold email outreach for B2B"],
+  ["de", "de", "Scalar | Cold-Email-Outreach für B2B"],
   ["cold-email", "en", "Scalar | Cold email outreach"],
   ["agb", "de", "Scalar | AGB"],
   ["terms", "en", "Scalar | Terms"],
@@ -34,7 +34,7 @@ const ROUTES = [
 for (const [route, lang, title] of ROUTES) {
   let page = replaceOnce(
     html,
-    '<html lang="de" data-theme="light">',
+    '<html lang="en" data-theme="light">',
     `<html lang="${lang}" data-theme="light">`,
   );
   page = replaceOnce(

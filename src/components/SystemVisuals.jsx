@@ -40,7 +40,12 @@ const rand = (n) => {
 };
 
 // 1. One domain feeds a 5×5 block of inboxes, which send in a steady flow
-export const InfraVisual = () => {
+export const InfraVisual = ({
+  domain = "Domain",
+  inboxes = "25 inboxes",
+  sending = "Sending",
+  label = "One domain with 25 inboxes, each sending a steady flow of emails",
+}) => {
   const size = 14;
   const step = 22;
   const gx = 172;
@@ -50,11 +55,11 @@ export const InfraVisual = () => {
   const gridRight = gx + 4 * step + size;
 
   return (
-    <Frame label="One domain with 25 inboxes, each sending a steady flow of emails">
+    <Frame label={label}>
       {/* Domain */}
       <rect x="40" y="98" width="44" height="44" className="fill-none stroke-foreground/30" />
       <rect x="58" y="116" width="8" height="8" className="fill-brand" />
-      <Label x={62} y={172}>Domain</Label>
+      <Label x={62} y={172}>{domain}</Label>
 
       {/* Branches to each row of inboxes */}
       <path
@@ -91,7 +96,7 @@ export const InfraVisual = () => {
         }),
       )}
       <Label x={gx + (4 * step + size) / 2} y={gy + 4 * step + size + 28}>
-        25 inboxes
+        {inboxes}
       </Label>
 
       {/* Outgoing mail: a faint track per row with a blue pulse moving out */}
@@ -109,7 +114,7 @@ export const InfraVisual = () => {
         </g>
       ))}
       <Label x={440} y={gy + 4 * step + size + 28} anchor="end">
-        Sending
+        {sending}
       </Label>
     </Frame>
   );

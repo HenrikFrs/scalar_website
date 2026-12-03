@@ -163,7 +163,7 @@ const sectionsEn = [
 const content = {
   de: {
     back: "Zurück zur Startseite",
-    home: "/",
+    home: "/de",
     title: "Allgemeine Geschäftsbedingungen",
     meta: "Henrik Freisleben („Scalar“) · Stand: 02.12.2026",
     switchLabel: "English version",
@@ -172,7 +172,7 @@ const content = {
   },
   en: {
     back: "Back to Home",
-    home: "/en",
+    home: "/",
     title: "General Terms and Conditions",
     meta: "Henrik Freisleben (“Scalar”) · Version: December 2, 2026",
     switchLabel: "Deutsche Fassung",

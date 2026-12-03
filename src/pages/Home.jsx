@@ -9,12 +9,10 @@ import { CAL_SECTION_ID } from "../lib/cal";
 import { SystemSteps } from "../components/System";
 import LiveReplies from "../components/LiveReplies";
 import Testimonials from "../components/Testimonials";
-import { linkedinReplies } from "../data/linkedinReplies";
-import { linkedinRepliesEn } from "../data/linkedinRepliesEn";
 import LinkedInROI, { useLinkedInModel } from "../components/LinkedInROI";
 import {
+  InfraVisual,
   MessagingVisual,
-  ProfileVisual,
   ReplyVisual,
   TargetingVisual,
 } from "../components/SystemVisuals";
@@ -22,8 +20,9 @@ import { home } from "../content/home";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// The main page: LinkedIn outreach for the DACH region, in German at /
-// and in English at /en. All copy lives in content/home.js. The navbar
+// The main page: cold email outreach for B2B, in English at / and in
+// German at /de, with LinkedIn as a second channel in the ROI calculator.
+// All copy lives in content/home.js. The navbar
 // and footer come from App, so the legal pages share them
 
 // Scrolls to the booking calendar at the bottom of the page
@@ -185,7 +184,7 @@ const Onboarding = ({ t, id }) => {
 const System = ({ t, id }) => {
   const v = t.visuals;
   const visuals = {
-    profile: () => <ProfileVisual {...v.profile} />,
+    infrastructure: () => <InfraVisual {...v.infrastructure} />,
     targeting: () => <TargetingVisual {...v.targeting} />,
     messaging: () => <MessagingVisual {...v.messaging} />,
     reply: () => <ReplyVisual {...v.reply} />,
@@ -324,7 +323,7 @@ const FAQ = ({ t }) => {
   );
 };
 
-const Home = ({ lang = "de" }) => {
+const Home = ({ lang = "en" }) => {
   const t = home[lang];
   const model = useLinkedInModel();
   // Section ids in this language, by role: system, services, process
@@ -347,10 +346,8 @@ const Home = ({ lang = "de" }) => {
       <Services t={t.services} id={ids.services} />
       <Onboarding t={t.onboarding} id={ids.process} />
       <LinkedInROI model={model} lang={lang} />
-      <LiveReplies
-        replies={lang === "en" ? linkedinRepliesEn : linkedinReplies}
-        {...t.replies}
-      />
+      {/* Without `replies`, it shows the cold email replies */}
+      <LiveReplies {...t.replies} />
       <Testimonials {...t.testimonials} />
       <FAQ t={t.faq} />
     </>

@@ -80,8 +80,10 @@ const Layout = () => {
       )}
       <main>
         <Routes>
-          <Route path="/" element={<Home lang="de" />} />
-          <Route path="/en" element={<Home lang="en" />} />
+          <Route path="/" element={<Home lang="en" />} />
+          <Route path="/de" element={<Home lang="de" />} />
+          {/* The old address of the English main page */}
+          <Route path="/en" element={<Navigate to={`/${hash}`} replace />} />
           <Route path="/cold-email" element={<ColdEmail />} />
           {/* The old address of the LinkedIn page */}
           <Route path="/linkedin" element={<Navigate to={`/${hash}`} replace />} />

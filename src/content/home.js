@@ -1,11 +1,11 @@
-// Copy for the main page in German (/) and English (/en), plus the site
+// Copy for the main page in English (/) and German (/de), plus the site
 // navigation and footer that every page except /cold-email shares.
 // Both languages have the same shape; components pick one with `lang`.
 
 export const home = {
   de: {
-    title: "Scalar | LinkedIn-Outreach für B2B im DACH-Raum",
-    home: "/",
+    title: "Scalar | Cold-Email-Outreach für B2B",
+    home: "/de",
     nav: [
       { label: "System", id: "system" },
       { label: "Leistungen", id: "leistungen" },
@@ -26,22 +26,22 @@ export const home = {
 
     onboarding: {
       eyebrow: "Ablauf",
-      title: "In einer Woche",
+      title: "In zwei Wochen",
       accent: "live",
       description:
-        "Vom Onboarding-Formular bis zur ersten Kampagne vergehen fünf bis sieben Tage. Nach 30 Tagen steht fest, welche Variante am besten funktioniert.",
+        "Vom Onboarding-Formular bis zur ersten Kampagne vergehen 14 Tage: so lange brauchen neue Postfächer zum Aufwärmen. Nach 30 Tagen steht fest, welche Variante am besten funktioniert.",
       steps: [
         {
           day: "Tag 1",
           title: "Onboarding-Formular ausfüllen",
           description:
-            "Zehn Minuten. Du sagst uns, an wen du verkaufst, was du verkaufst und welche Bestandskunden wir ausschließen sollen.",
+            "Zehn Minuten. Du sagst uns, an wen du verkaufst, was du verkaufst und welche Bestandskunden wir ausschließen sollen. Am selben Tag richten wir deine Versand-Infrastruktur ein und das 14-tägige Warmup beginnt.",
         },
         {
-          day: "Tag 5–7",
+          day: "Tag 14",
           title: "Freigeben und live gehen",
           description:
-            "Im Onboarding-Call gehen wir alles gemeinsam durch: optimierte Profile, geprüfte Zielliste und die ersten Varianten. Nach deiner Freigabe gehen die Kampagnen live und wir beginnen, die Varianten zu validieren.",
+            "Im Onboarding-Call gehen wir alles gemeinsam durch: die aufgewärmte Infrastruktur, die geprüfte Zielliste und die ersten Varianten. Nach deiner Freigabe gehen die Kampagnen live und wir beginnen, die Varianten zu validieren.",
         },
         {
           day: "Tag 30",
@@ -57,7 +57,7 @@ export const home = {
       title: "Ein klarer Prozess, von der Zielgruppe",
       accent: "bis zum Termin",
       description:
-        "Wir arbeiten über die Profile deines Teams, denn Entscheider sprechen lieber mit einem Menschen als mit einer Marke.",
+        "Vier Schritte, jeder darauf ausgelegt, dass die richtigen Menschen dein Angebot sehen und darauf antworten.",
       detailLabels: {
         why: "Warum das wichtig ist",
         how: "So lösen wir es",
@@ -66,13 +66,13 @@ export const home = {
       moreLabel: "Mehr erfahren",
       steps: [
         {
-          category: "Profile",
-          label: "Profile, die Gespräche auslösen",
-          illustration: "profile",
+          category: "Infrastruktur",
+          label: "Eine zuverlässige Versand-Infrastruktur",
+          illustration: "infrastructure",
           checklist: [
-            "Headline und Info-Bereich auf deinen Idealkunden ausgerichtet",
-            "In Sekunden klar, wem du hilfst und warum sich ein Gespräch lohnt",
-            "Volumen steigt schrittweise, sicher unter den Limits von LinkedIn, mit einem der führenden Sequencer am Markt",
+            "Versandvolumen auf mehrere Domains und Postfächer verteilt",
+            "Zwei Wochen vor dem Start aufgewärmt",
+            "Tägliche Überwachung der Performance, schwache Postfächer werden ersetzt",
           ],
         },
         {
@@ -108,11 +108,12 @@ export const home = {
       ],
       // Props for the diagrams in SystemVisuals
       visuals: {
-        profile: {
-          parts: ["Headline", "Info", "Referenzen"],
-          visits: "Profilbesuche",
+        infrastructure: {
+          domain: "Domain",
+          inboxes: "25 Postfächer",
+          sending: "Versand",
           label:
-            "LinkedIn-Profile, deren Headline, Info-Bereich und Referenzen auf den Idealkunden ausgerichtet sind",
+            "Eine Domain mit 25 Postfächern, die jeweils gleichmäßig E-Mails versenden",
         },
         targeting: {
           legend: { fit: "Passt", out: "Passt nicht", dnc: "Ausgeschlossen" },
@@ -132,21 +133,25 @@ export const home = {
       },
       // Pop-up copy, keyed by illustration
       details: {
-        profile: {
+        infrastructure: {
           why: [
-            "Bevor ein Entscheider auf eine Vernetzungsanfrage oder Nachricht reagiert, schaut er sich fast immer zuerst das Profil des Absenders an. In wenigen Sekunden entscheidet er, ob sich ein Gespräch lohnt.",
-            "Die meisten Profile sind wie ein Lebenslauf geschrieben: Stationen, Titel, Zuständigkeiten. Daraus geht nicht hervor, wem du hilfst und welches Ergebnis du lieferst. Wer das nicht sofort erkennt, nimmt die Anfrage nicht an.",
+            "Zielgruppe und Nachricht sind egal, wenn niemand die E-Mail sieht. Landet sie nicht im Posteingang, bringen die beste Liste und der beste Text keine einzige Antwort.",
+            "E-Mail-Anbieter wie Google und Microsoft entscheiden anhand der Reputation des Absenders, wo eine E-Mail landet. Sie schauen, wie alt die Domain ist, ob sie schon E-Mails versendet hat, wie viele E-Mails von derselben Domain und demselben Postfach kommen und wie oft Empfänger sie als Spam melden.",
+            "Wer von einer brandneuen Domain ohne Vorgeschichte sendet, zu viel über eine Domain oder ein Postfach verschickt oder zu oft gemeldet wird, landet im Spam-Ordner. Und selbst mit gutem Text und starkem Angebot melden manche Menschen jede E-Mail von Fremden. Überschreitet eine Domain diese Grenze, ist sie verbrannt: Alles, was sie danach sendet, wird herausgefiltert.",
           ],
           what: [
-            "Headlines, die sagen, wem du hilfst und wobei, statt nur einen Titel zu nennen",
-            "Info-Bereiche, die aus Sicht deines Idealkunden geschrieben sind, mit seinem Problem und deinem Ergebnis",
-            "Referenzen, Kundenstimmen und Ergebnisse an den Stellen, an denen Besucher sie sehen",
-            "Alles abgestimmt auf die Nachrichten, damit Profile und Ansprache dieselbe Geschichte erzählen",
+            "Neue Domains unter deiner Marke, damit Cold Email nie die Reputation deiner Hauptdomain berührt",
+            "Viele Domains statt einer, damit die anderen weiter senden, wenn die Reputation einer Domain leidet",
+            "25 Postfächer pro Domain, damit sich das Volumen verteilt und kein Postfach zu viel sendet",
+            "Authentifizierungs-Einträge korrekt eingerichtet, damit Anbieter prüfen können, dass jede E-Mail wirklich von dir kommt",
+            "14 Tage Warmup für jedes Postfach, damit jedes schon eine Versandhistorie hat, bevor die erste Cold Email rausgeht",
+            "Höchstens 3 E-Mails pro Postfach und Tag, damit jeder Absender wie ein Mensch wirkt und nicht wie ein Massenversender",
+            "Tägliche Kontrolle von Warmup-Reputation, Bounce-Rate und Antwortrate, damit wir nie von verbrannten Domains weitersenden",
           ],
         },
         targeting: {
           why: [
-            "Die beste Nachricht bringt nichts, wenn sie bei Menschen ankommt, die dein Angebot nicht brauchen. Und auf LinkedIn sind die Kontakte begrenzt: Jede Vernetzungsanfrage an die falsche Person fehlt bei der richtigen.",
+            "Die beste Nachricht bringt nichts, wenn sie bei Menschen ankommt, die dein Angebot nicht brauchen. Und jede E-Mail an die falsche Person riskiert eine Spam-Meldung, die der Reputation deiner Domains schadet.",
             "Die meisten Kampagnen verlassen sich allein auf die Filter von LinkedIn. Positionen, Branchen und Unternehmensgrößen sind dort aber selbst angegeben und oft ungenau. Am Ende steht eine große Liste voller Kontakte, die nicht passen.",
             "Und selbst ein passender Kontakt ist nicht immer gerade offen für ein Gespräch. Eine statische Liste weiß nicht, was sich in einem Unternehmen gerade verändert. Wer im richtigen Moment schreibt, etwa wenn ein Team wächst oder neues Budget da ist, bekommt deutlich eher eine Antwort.",
           ],
@@ -162,7 +167,7 @@ export const home = {
         },
         messaging: {
           why: [
-            "LinkedIn-Outreach ist ein Kanal, nicht mehr. Er bringt dein Angebot vor die richtigen Entscheider. Ob sie zugreifen, entscheidet das Angebot selbst.",
+            "Cold Email ist ein Kanal, nicht mehr. Er bringt dein Angebot vor die richtigen Entscheider. Ob sie zugreifen, entscheidet das Angebot selbst.",
             "Und es ist ein kalter Kanal: Die Menschen, die wir anschreiben, haben noch nie von dir gehört. Sie kennen dich nicht, vertrauen dir noch nicht und suchen gerade nicht nach dir. Dein Angebot muss deshalb schon in der ersten Nachricht so klingen, dass man kaum Nein sagen kann.",
           ],
           what: [
@@ -182,9 +187,9 @@ export const home = {
           ],
           what: [
             "Jede Antwort bekommt innerhalb von 15 Minuten eine Rückmeldung, solange das Interesse noch frisch ist",
-            "Jede Nachricht schreibt ein echter Mensch, in deinem Ton, nie ein Autoresponder",
-            "Wir fassen nach, bis es ein klares Nein gibt oder ein Termin steht",
-            "Termine landen direkt in deinem Kalender",
+            "Jede Antwort liest und beantwortet ein echter Mensch, in deinem Ton, nie ein Autoresponder",
+            "Jeder Interessent wird nachgefasst, bis es ein klares Ja oder Nein gibt",
+            "Termine landen direkt in deinem Kalender, mit Erinnerungen vorab, damit die Leute auch erscheinen",
           ],
           summary:
             "Komplett Done-for-You: Du kümmerst dich um kein Postfach und keine einzige Nachricht. Du lernst den Interessenten erst kennen, wenn der Termin in deinem Kalender steht.",
@@ -201,14 +206,14 @@ export const home = {
         "Du bringst das Angebot mit und hältst die Termine. Alles, was dafür nötig ist, erledigen wir.",
       items: [
         {
-          title: "Profile und Infrastruktur",
+          title: "Versand-Infrastruktur",
           description:
-            "Headline, Info-Bereich und Banner optimiert. Das Volumen steigt schrittweise, unter den Limits von LinkedIn.",
+            "Neue Domains unter deiner Marke mit je 25 Postfächern, 14 Tage aufgewärmt. Deine Hauptdomain bleibt unberührt.",
         },
         {
           title: "List-Building und Verifizierung",
           description:
-            "Kontakte aus aktuellen Signalen, jeder gegen dein Idealkundenprofil geprüft.",
+            "Kontakte aus aktuellen Signalen, jeder gegen dein Idealkundenprofil geprüft und jede E-Mail-Adresse verifiziert.",
         },
         {
           title: "Recherche und Copy",
@@ -233,7 +238,7 @@ export const home = {
       title: "Was Entscheider",
       accent: "zurückschreiben",
       description:
-        "Positive Antworten aus Live-Kampagnen, die wir für Kunden und für uns selbst fahren. So zitiert, wie sie geschrieben wurden, ohne Namen und Signaturen.",
+        "Positive Antworten aus Live-Kampagnen, die wir für Kunden und für uns selbst fahren. So zitiert, wie sie geschrieben wurden, auf Englisch, ohne Namen und Signaturen.",
       followUpLabel: "Folgeantwort",
       showAllLabel: (n) => `Alle ${n} Antworten zeigen`,
       showFewerLabel: "Weniger Antworten zeigen",
@@ -249,32 +254,36 @@ export const home = {
       description: "Alles, was du vor dem Start wissen solltest.",
       items: [
         {
-          q: "Sind unsere LinkedIn-Konten dabei sicher?",
-          a: "Ja. Wir bleiben unter den Limits, die LinkedIn für Vernetzungen und Nachrichten vorgibt, und steigern das Volumen schrittweise. So verhält sich jedes Konto wie das eines aktiven Nutzers.",
+          q: "Gefährdet das meine Hauptdomain?",
+          a: "Nein. Wir richten komplett neue Domains und Postfächer unter deinem Namen ein, die nur für den Versand genutzt werden. Sie laufen unabhängig von deiner bestehenden Infrastruktur, deine Hauptdomain bleibt also unberührt.",
         },
         {
           q: "Wie viel Aufwand habe ich?",
-          a: "Sehr wenig: ein Onboarding-Call, die Freigabe von Zielliste und Nachrichten, und die Termine selbst. Alles dazwischen übernehmen wir.",
+          a: "Sehr wenig: das Onboarding-Formular, die Freigabe von Zielliste und Nachrichten, und die Termine selbst. Alles dazwischen übernehmen wir.",
         },
         {
           q: "Wann kommen die ersten Termine?",
-          a: "Die Kampagnen gehen an Tag 7 live, also eine Woche nach dem Onboarding-Formular. Die ersten Antworten kommen meist in den ersten Tagen danach, die ersten Termine kurz darauf.",
+          a: "Neue Postfächer brauchen 14 Tage Warmup, die Kampagnen gehen also an Tag 14 live. Die ersten positiven Antworten kommen meist schon am ersten Versandtag, die ersten Termine kurz darauf.",
         },
         {
           q: "Was kostet das?",
-          a: "Zwei Preise: eine Monatsgebühr für die Software zum Einkaufspreis und unsere Arbeit, dazu 150 € pro wahrgenommenem Termin. Eine Setup-Gebühr gibt es nicht, eine Vorauszahlung für ein Quartal auch nicht. Wie hoch die Monatsgebühr ist, hängt vom Paket ab und davon, wie viele Profile aus deinem Team kommen.",
+          a: "Ein Preis pro wahrgenommenem Termin, dazu die Technik zum Einkaufspreis: Domains, Postfächer und Kontaktdaten, passend zu deinem Versandvolumen. Der Preis pro Termin hängt von deinem Zielmarkt und deiner Auftragsgröße ab, die genauen Zahlen klären wir im Gespräch.",
         },
         {
           q: "Gibt es eine Mindestlaufzeit?",
-          a: "Ja, zwei Monate, im Paket Scale drei. So lange dauert der erste vollständige Testzyklus: Alle Ansätze sind getestet und der beste steht fest. Danach ist die Zusammenarbeit monatlich kündbar.",
+          a: "Nein. Die Zusammenarbeit ist monatlich kündbar, ohne Bindung.",
         },
         {
           q: "Warum gibt es keine Termingarantie?",
           a: "Weil das Preismodell sie überflüssig macht. Du zahlst nie im Voraus für Termine, die noch nicht stattgefunden haben. Findet kein Termin statt, zahlst du dafür auch nichts.",
         },
         {
+          q: "Kann ich alles live sehen?",
+          a: "Ja. Du bekommst vollen Zugriff auf das Versand-Tool und siehst jede versendete E-Mail, jede Antwort und jede Kennzahl in Echtzeit. Keine Blackbox.",
+        },
+        {
           q: "Was gehört am Ende mir?",
-          a: "Alles: die optimierten Profile, die Kontaktlisten und alle Nachrichten. Auch wenn wir die Zusammenarbeit beenden.",
+          a: "Alles: die Kontaktdaten, alle Texte und die gesamte Infrastruktur, inklusive Domains, Postfächern, Versand-Tool und Buchungskalender. Willst du es irgendwann intern weiterführen oder mit jemand anderem arbeiten, gehört alles dir.",
         },
         {
           q: "Was zählt als qualifizierter Termin?",
@@ -284,10 +293,6 @@ export const home = {
           q: "Kann ich die Nachrichten vorher freigeben?",
           a: "Ja. Jede Nachrichtenvariante geht erst raus, wenn du sie freigegeben hast.",
         },
-        {
-          q: "Warum über echte Profile aus meinem Team?",
-          a: "Entscheider antworten auf Menschen, nicht auf Firmenseiten. Echte Profile mit echter Erfahrung schaffen das Vertrauen, das ein erstes Gespräch braucht.",
-        },
       ],
     },
 
@@ -295,7 +300,7 @@ export const home = {
       title: "Finde heraus, ob Scalar zu",
       accent: "dir passt.",
       description:
-        "In 30 Minuten klären wir, wer deine Käufer sind, wie wir sie über LinkedIn erreichen und wie die Zahlen aussehen. Den Plan behältst du, ob wir zusammenarbeiten oder nicht.",
+        "In 30 Minuten klären wir, wer deine Käufer sind, wie wir sie per Cold Email erreichen und wie die Zahlen aussehen. Den Plan behältst du, ob wir zusammenarbeiten oder nicht.",
       calFallback: "Kalender lädt nicht?",
       calOpen: "Auf cal.com öffnen",
       tagline: "Pipeline zum Mitnehmen. Bezahlt wird pro Termin.",
@@ -309,8 +314,8 @@ export const home = {
   },
 
   en: {
-    title: "Scalar | LinkedIn outreach for B2B in the DACH region",
-    home: "/en",
+    title: "Scalar | Cold email outreach for B2B",
+    home: "/",
     nav: [
       { label: "System", id: "system" },
       { label: "Services", id: "services" },
@@ -331,21 +336,21 @@ export const home = {
     onboarding: {
       eyebrow: "Process",
       title: "Live in",
-      accent: "one week",
+      accent: "two weeks",
       description:
-        "Five to seven days from the onboarding form to your first campaign. After 30 days, you know which variant works best.",
+        "Fourteen days from the onboarding form to your first campaign: the time new inboxes need to warm up. After 30 days, you know which variant works best.",
       steps: [
         {
           day: "Day 1",
           title: "Fill out the onboarding form",
           description:
-            "Ten minutes. You tell us who you sell to, what you sell and which existing customers we should exclude.",
+            "Ten minutes. You tell us who you sell to, what you sell and which existing customers we should exclude. The same day, we set up your sending infrastructure and the 14-day warmup begins.",
         },
         {
-          day: "Day 5–7",
+          day: "Day 14",
           title: "Approve and go live",
           description:
-            "In the onboarding call we go through everything together: optimized profiles, a vetted target list and the first variants. Once you approve, the campaigns go live and we start validating the variants.",
+            "In the onboarding call we go through everything together: the warmed-up infrastructure, a vetted target list and the first variants. Once you approve, the campaigns go live and we start validating the variants.",
         },
         {
           day: "Day 30",
@@ -361,7 +366,7 @@ export const home = {
       title: "A clear process, from targeting",
       accent: "to the meeting",
       description:
-        "We work through your team's profiles, because decision-makers would rather talk to a person than to a brand.",
+        "Four steps, each built so that the right people see your offer and reply to it.",
       detailLabels: {
         why: "Why it matters",
         how: "How we solve it",
@@ -370,13 +375,13 @@ export const home = {
       moreLabel: "Learn more",
       steps: [
         {
-          category: "Profiles",
-          label: "Profiles that start conversations",
-          illustration: "profile",
+          category: "Infrastructure",
+          label: "Building reliable sending infrastructure",
+          illustration: "infrastructure",
           checklist: [
-            "Headline and About section aimed at your ideal customer",
-            "Clear within seconds who you help and why a conversation is worth it",
-            "Volume ramps up gradually, safely within LinkedIn's limits, using one of the leading sequencers on the market",
+            "Sending volume distributed across multiple domains and inboxes",
+            "Warmed 2 weeks before launch",
+            "Daily performance monitoring and replacement",
           ],
         },
         {
@@ -411,11 +416,12 @@ export const home = {
         },
       ],
       visuals: {
-        profile: {
-          parts: ["Headline", "About", "References"],
-          visits: "Profile visits",
+        infrastructure: {
+          domain: "Domain",
+          inboxes: "25 inboxes",
+          sending: "Sending",
           label:
-            "LinkedIn profiles whose headline, About section and references are aimed at the ideal customer",
+            "One domain with 25 inboxes, each sending a steady flow of emails",
         },
         targeting: {
           legend: { fit: "Fit", out: "No fit", dnc: "Excluded" },
@@ -434,21 +440,25 @@ export const home = {
         },
       },
       details: {
-        profile: {
+        infrastructure: {
           why: [
-            "Before a decision-maker responds to a connection request or message, they almost always look at the sender's profile first. Within seconds, they decide whether a conversation is worth it.",
-            "Most profiles read like a CV: positions, titles, responsibilities. They don't show who you help or what result you deliver. If people can't see that right away, they don't accept the request.",
+            "Targeting and messaging don't matter if nobody sees the email. If it never reaches the inbox, the best list and the best copy still get zero replies.",
+            "Email providers like Google and Microsoft decide where an email lands based on the sender's reputation. They look at how old the domain is, whether it has a sending history, how many emails go out from the same domain and inbox, and how often recipients report its emails.",
+            "Send from a brand-new domain with no history, send too much from one domain or inbox, or get reported too often, and the emails end up in the spam folder. And even with great copy and a strong offer, some people will always report an email from a stranger. Once a domain crosses that line, it's burnt: everything it sends gets filtered out from then on.",
           ],
           what: [
-            "Headlines that say who you help and with what, instead of just a job title",
-            "About sections written from your ideal customer's point of view, with their problem and your result",
-            "References, testimonials and results placed where visitors actually see them",
-            "Everything aligned with the messages, so profiles and outreach tell the same story",
+            "New branded domains, so cold email never touches your main domain's reputation",
+            "Many domains instead of one, so if one domain's reputation takes a hit, the rest keep sending",
+            "25 inboxes per domain, so the volume is spread out and no single inbox sends too much",
+            "Authentication records set up correctly, so providers can verify every email really comes from you",
+            "A 14-day warmup for every inbox, so each one has a sending history before the first cold email",
+            "No more than 3 emails per inbox a day, so every sender looks like a person, not a bulk sender",
+            "Daily checks of warmup reputation, bounce rate and reply rate, so we never keep sending from burnt domains",
           ],
         },
         targeting: {
           why: [
-            "The best message is worthless if it reaches people who don't need your offer. And contacts on LinkedIn are limited: every connection request sent to the wrong person is one the right person never gets.",
+            "The best message is worthless if it reaches people who don't need your offer. And every email sent to the wrong person risks a spam report that hurts your domains' reputation.",
             "Most campaigns rely on LinkedIn's filters alone. But job titles, industries and company sizes there are self-reported and often inaccurate. You end up with a big list full of contacts that don't fit.",
             "And even a contact who fits isn't always open to a conversation right now. A static list doesn't know what's changing inside a company. If you write at the right moment, say when a team is growing or new budget is available, you're far more likely to get a reply.",
           ],
@@ -464,7 +474,7 @@ export const home = {
         },
         messaging: {
           why: [
-            "LinkedIn outreach is a channel, nothing more. It puts your offer in front of the right decision-makers. Whether they bite depends on the offer itself.",
+            "Cold email is a channel, nothing more. It puts your offer in front of the right decision-makers. Whether they bite depends on the offer itself.",
             "And it's a cold channel: the people we message have never heard of you. They don't know you, don't trust you yet and aren't looking for you. So from the very first message, your offer has to be hard to say no to.",
           ],
           what: [
@@ -484,9 +494,9 @@ export const home = {
           ],
           what: [
             "Every reply gets a response within 15 minutes, while the interest is still fresh",
-            "Every message is written by a real person, in your tone, never by an autoresponder",
-            "We follow up until there's a clear no or a meeting is booked",
-            "Meetings land directly in your calendar",
+            "Every reply is read and answered by a real person, in your tone, never by an autoresponder",
+            "Every interested prospect is followed up until there's a clear yes or no",
+            "Meetings are booked straight into your calendar, with reminders beforehand so people show up",
           ],
           summary:
             "Completely done-for-you: you don't manage an inbox or write a single message. You meet the prospect once the meeting is in your calendar.",
@@ -502,14 +512,14 @@ export const home = {
         "You bring the offer and take the meetings. We do everything it takes to get them.",
       items: [
         {
-          title: "Profiles and infrastructure",
+          title: "Sending infrastructure",
           description:
-            "Headline, About section and banner optimized. Volume ramps up gradually, within LinkedIn's limits.",
+            "New branded domains with 25 inboxes each, warmed for 14 days. Your main domain is never touched.",
         },
         {
           title: "List building and verification",
           description:
-            "Contacts from current signals, each checked against your ideal customer profile.",
+            "Contacts from current signals, each checked against your ideal customer profile, with every email address verified.",
         },
         {
           title: "Research and copy",
@@ -534,7 +544,7 @@ export const home = {
       title: "What decision-makers",
       accent: "write back",
       description:
-        "Positive replies from live campaigns we run for clients and for ourselves. English replies quoted as written, German ones translated, without names or signatures.",
+        "Positive replies from live campaigns we run for clients and for ourselves. Quoted as written, without names or signatures.",
       followUpLabel: "Follow-up",
       showAllLabel: (n) => `Show all ${n} replies`,
       showFewerLabel: "Show fewer replies",
@@ -550,32 +560,36 @@ export const home = {
       description: "Everything you should know before you start.",
       items: [
         {
-          q: "Are our LinkedIn accounts safe?",
-          a: "Yes. We stay under LinkedIn's limits for connections and messages and increase volume gradually. That way, every account behaves like an active user's.",
+          q: "Will this burn my main domain?",
+          a: "No. We set up completely new branded domains and inboxes under your name that are only used for sending. They run independently of your main infrastructure, so your primary domain is never touched.",
         },
         {
           q: "How much work is it for me?",
-          a: "Very little: an onboarding call, approving the target list and messages, and the meetings themselves. We handle everything in between.",
+          a: "Very little: the onboarding form, approving the target list and messages, and the meetings themselves. We handle everything in between.",
         },
         {
           q: "When do the first meetings come in?",
-          a: "Campaigns go live on day 7, one week after the onboarding form. The first replies usually arrive within the first few days after that, the first meetings shortly after.",
+          a: "New inboxes need a 14-day warmup, so campaigns go live on day 14. The first positive replies usually come in on the first day of sending, the first booked meetings shortly after.",
         },
         {
           q: "What does it cost?",
-          a: "Two prices: a monthly fee for software at cost and our work, plus €150 per attended meeting. There's no setup fee and no quarterly prepayment. The monthly fee depends on the plan and on how many profiles come from your team.",
+          a: "A fee per attended meeting, plus the tech at cost: domains, inboxes and contact data, scaled to your sending volume. The fee per meeting depends on your target market and deal size, so we work out the exact numbers on the call.",
         },
         {
           q: "Is there a minimum term?",
-          a: "Yes, two months, or three on the Scale plan. That's how long the first full test cycle takes: every approach has been tested and the best one is clear. After that, you can cancel monthly.",
+          a: "No. We work month to month, so there's no lock-in.",
         },
         {
           q: "Why is there no meeting guarantee?",
           a: "Because the pricing makes one unnecessary. You never pay in advance for meetings that haven't happened yet. If no meeting takes place, you don't pay for it.",
         },
         {
+          q: "Can I see everything live?",
+          a: "Yes. You get full access to the sending tool and can see every email sent, every reply and every campaign metric in real time. No black box.",
+        },
+        {
           q: "What do I own at the end?",
-          a: "Everything: the optimized profiles, the contact lists and all messages. Even if we stop working together.",
+          a: "Everything: the contact data, all the copy and the whole infrastructure, including the domains, inboxes, sending tool and booking calendar. If you ever want to take it in-house or work with someone else, it's all yours.",
         },
         {
           q: "What counts as a qualified meeting?",
@@ -585,10 +599,6 @@ export const home = {
           q: "Can I approve the messages beforehand?",
           a: "Yes. No message variant goes out until you've approved it.",
         },
-        {
-          q: "Why use real profiles from my team?",
-          a: "Decision-makers reply to people, not company pages. Real profiles with real experience build the trust a first conversation needs.",
-        },
       ],
     },
 
@@ -596,7 +606,7 @@ export const home = {
       title: "Find out if Scalar is",
       accent: "right for you.",
       description:
-        "In 30 minutes we work out who your buyers are, how we reach them on LinkedIn and what the numbers look like. You keep the plan, whether we work together or not.",
+        "In 30 minutes we work out who your buyers are, how we reach them by cold email and what the numbers look like. You keep the plan, whether we work together or not.",
       calFallback: "Calendar not loading?",
       calOpen: "Open it on cal.com",
       tagline: "Pipeline, delivered. You pay per meeting.",

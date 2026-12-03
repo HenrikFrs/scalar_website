@@ -344,9 +344,10 @@ const useColdEmailModel = ({ closeRate, ltv }) => {
   };
 };
 
+// Cold email is the main offer, so its tab comes first and opens by default
 const CHANNELS = [
-  { key: "linkedin", label: "LinkedIn" },
   { key: "email", label: "Cold Email" },
+  { key: "linkedin", label: "LinkedIn" },
 ];
 
 const LinkedInROI = ({ model, lang = "de" }) => {
@@ -354,7 +355,7 @@ const LinkedInROI = ({ model, lang = "de" }) => {
   const e = emailCopy[lang];
   const { locale, fmt, fmtInt, fmtMoney, fmtPct, pct } = formatters(lang);
   const sectionRef = useRef(null);
-  const [channel, setChannel] = useState("linkedin");
+  const [channel, setChannel] = useState("email");
   const {
     profiles,
     setProfiles,
