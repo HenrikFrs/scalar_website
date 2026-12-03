@@ -9,7 +9,7 @@ import { CAL_SECTION_ID } from "../lib/cal";
 import { SystemSteps } from "../components/System";
 import LiveReplies from "../components/LiveReplies";
 import Testimonials from "../components/Testimonials";
-import LinkedInROI, { useLinkedInModel } from "../components/LinkedInROI";
+import EmailROI from "../components/EmailROI";
 import {
   InfraVisual,
   MessagingVisual,
@@ -21,8 +21,7 @@ import { home } from "../content/home";
 gsap.registerPlugin(ScrollTrigger);
 
 // The main page: cold email outreach for B2B, in English at / and in
-// German at /de, with LinkedIn as a second channel in the ROI calculator.
-// All copy lives in content/home.js. The navbar
+// German at /de. All copy lives in content/home.js. The navbar
 // and footer come from App, so the legal pages share them
 
 // Scrolls to the booking calendar at the bottom of the page
@@ -325,7 +324,6 @@ const FAQ = ({ t }) => {
 
 const Home = ({ lang = "en" }) => {
   const t = home[lang];
-  const model = useLinkedInModel();
   // Section ids in this language, by role: system, services, process
   const [system, services, process] = t.nav.map(({ id }) => id);
   const ids = { system, services, process };
@@ -345,7 +343,7 @@ const Home = ({ lang = "en" }) => {
       <System t={t.system} id={ids.system} />
       <Services t={t.services} id={ids.services} />
       <Onboarding t={t.onboarding} id={ids.process} />
-      <LinkedInROI model={model} lang={lang} />
+      <EmailROI lang={lang} />
       {/* Without `replies`, it shows the cold email replies */}
       <LiveReplies {...t.replies} />
       <Testimonials {...t.testimonials} />
