@@ -125,7 +125,7 @@ const Hero = ({ t, cta }) => {
           {/* Fills the first screen, so the client logos below only show on scroll */}
           <div className="relative z-10 w-full min-h-[calc(100svh-66px)] md:min-h-[calc(100svh-73px)] flex flex-col items-center justify-center text-center px-[var(--ci)] py-20">
             <span className="hero-element pill-tag mb-6">{t.tag}</span>
-            <h1 className="type-h1 text-[40px] md:text-[56px] lg:text-[72px] leading-none text-heading">
+            <h1 className="type-h1 text-[34px] sm:text-[40px] md:text-[56px] lg:text-[72px] leading-none text-heading">
               <span className="hero-element block text-balance">
                 {t.title}
               </span>

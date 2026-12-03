@@ -19,7 +19,9 @@ export const home = {
 
     hero: {
       tag: "Für B2B-Sales-Teams",
-      title: "Erfolgsbasierte Termin-Engine für B2B-Neukundengewinnung.",
+      // Soft hyphens (­), so the long compounds can break on phones
+      title:
+        "Erfolgs­basierte Termin-Engine für B2B-Neu­kunden­gewinnung.",
       lead: "Wir finden die Entscheider, starten die Gespräche, fassen nach und buchen warme Leads in deinen Kalender. Dein Sales-Team hält nur die Meetings.",
       clients: "Ausgewählte Kunden",
     },
