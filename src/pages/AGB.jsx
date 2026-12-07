@@ -19,15 +19,16 @@ const sectionsDe = [
     ],
   },
   {
-    title: "3. Wahrgenommene Termine",
+    title: "3. Qualifizierte Termine",
     body: [
-      "Ein „wahrgenommener Termin“ ist ein von Scalar gebuchtes Gespräch, das mit dem Interessenten tatsächlich stattfindet. Passt ein Interessent nicht zum Idealkundenprofil, kann der Kunde den Termin vorher absagen. Abgesagte Termine und Termine, zu denen der Interessent nicht erscheint, werden nicht berechnet. Wird ein solcher Termin neu vereinbart und findet statt, wird er berechnet.",
+      "Ein „qualifizierter Termin“ ist ein von Scalar gebuchtes Gespräch, das tatsächlich stattfindet, mit einer Person aus einem Unternehmen der vereinbarten Zielgruppe und mit dem Angebot des Kunden als Thema. Die Parteien legen die Zielgruppe vor dem Start des Versands schriftlich fest (E-Mail genügt). Änderungen gelten für danach gebuchte Termine.",
+      "Entspricht ein Interessent nicht dieser Definition, kann der Kunde den Termin vorher absagen. Abgesagte Termine und Termine, zu denen der Interessent nicht erscheint, werden nicht berechnet. Wird ein solcher Termin neu vereinbart und findet statt, wird er berechnet.",
     ],
   },
   {
     title: "4. Abrechnung",
     body: [
-      "Jede Rechnung über wahrgenommene Termine nennt Name und Firma der Interessenten. Einwände kann der Kunde innerhalb von 3 Werktagen nach Erhalt der Rechnung per E-Mail erheben. Berechtigte Einwände schreibt Scalar gut. Danach gilt die Rechnung als bestätigt.",
+      "Jede Rechnung über qualifizierte Termine nennt Name, Position und Firma der Interessenten. Einwände kann der Kunde innerhalb von 3 Werktagen nach Erhalt der Rechnung per E-Mail erheben. Ein Einwand ist berechtigt, wenn der Termin nicht der Definition in Ziffer 3 entspricht. Berechtigte Einwände schreibt Scalar gut. Danach gilt die Rechnung als bestätigt.",
       "Bei Zahlungsverzug kann Scalar die Leistungen bis zum Zahlungseingang pausieren.",
     ],
   },
@@ -51,31 +52,39 @@ const sectionsDe = [
     ],
   },
   {
-    title: "7. Vertragsende",
+    title: "7. Rechtliche Zulässigkeit",
+    body: [
+      "Der Kunde entscheidet, ob und welche Zielgruppe in seinem Namen angeschrieben wird. Dem Kunden ist bekannt, dass Werbung ohne vorherige Einwilligung des Empfängers, auch gegenüber Unternehmen, nach § 7 UWG und vergleichbaren Gesetzen anderer Länder unzulässig sein und zu Abmahnungen, Unterlassungsansprüchen und Schadensersatzforderungen führen kann. Eine rechtliche Prüfung der Kampagnen schuldet Scalar nicht.",
+      "Der Kunde stellt Scalar von Ansprüchen Dritter frei, die aus der vereinbarten Ansprache entstehen, einschließlich angemessener Kosten der Rechtsverteidigung.",
+      "Scalar nennt in jeder Nachricht den Absender, beachtet Widersprüche von Empfängern unverzüglich und schließt sie dauerhaft von weiterer Ansprache aus.",
+    ],
+  },
+  {
+    title: "8. Vertragsende",
     body: [
       "Termine, die vor Vertragsende gebucht wurden und innerhalb von 14 Tagen danach stattfinden, werden berechnet. Das Recht zur außerordentlichen Kündigung bleibt unberührt.",
     ],
   },
   {
-    title: "8. Eigentum",
+    title: "9. Eigentum",
     body: [
       "Bei Vertragsende gehören dem Kunden alle Kontaktlisten, Nachrichten und optimierten Profiltexte, die für ihn erstellt wurden. Versanddomains mit dem Namen des Kunden überträgt Scalar auf Wunsch an den Kunden, andernfalls werden sie stillgelegt und nicht für Dritte genutzt. Von Scalar bereitgestellte Postfächer, Software und zusätzliche LinkedIn-Profile bleiben bei Scalar.",
     ],
   },
   {
-    title: "9. Haftung",
+    title: "10. Haftung",
     body: [
       "Der Kunde ist für die Richtigkeit der Inhalte verantwortlich, die er freigibt. Die Haftung von Scalar ist auf die Gebühren begrenzt, die der Kunde in den zwei Monaten vor dem Schadensfall gezahlt hat. Das gilt nicht bei Vorsatz, grober Fahrlässigkeit und bei Verletzung von Leben, Körper oder Gesundheit. Für entgangenen Gewinn und mittelbare Schäden haftet Scalar nicht, soweit gesetzlich zulässig.",
     ],
   },
   {
-    title: "10. Datenschutz und Vertraulichkeit",
+    title: "11. Datenschutz und Vertraulichkeit",
     body: [
       "Beide Parteien halten die anwendbaren Datenschutzvorschriften ein. Soweit erforderlich, schließen sie eine Vereinbarung zur Auftragsverarbeitung. Beide Parteien behandeln nicht öffentliche Geschäftsinformationen der anderen Partei vertraulich und nutzen sie nur zur Erfüllung des Vertrags.",
     ],
   },
   {
-    title: "11. Schlussbestimmungen",
+    title: "12. Schlussbestimmungen",
     body: [
       "Vertrag und AGB sind die vollständige Vereinbarung der Parteien. Änderungen bedürfen der Textform, E-Mail genügt. Ist eine Bestimmung unwirksam, bleibt der Rest wirksam. Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gerichtsstand ist der Sitz von Scalar.",
     ],
@@ -97,15 +106,16 @@ const sectionsEn = [
     ],
   },
   {
-    title: "3. Attended Meetings",
+    title: "3. Qualified Meetings",
     body: [
-      "An “attended meeting” is a call booked by Scalar that actually takes place with the prospect. If a prospect does not match the ideal customer profile, the Client may cancel the meeting in advance. Cancelled meetings and meetings the prospect does not attend are not charged. If such a meeting is rescheduled and takes place, it is charged.",
+      "A “qualified meeting” is a call booked by Scalar that actually takes place, with a person at a company within the agreed target group, and with the Client’s offer as the topic. The parties set out the target group in writing (email suffices) before sending starts. Changes apply to meetings booked afterwards.",
+      "If a prospect does not match this definition, the Client may cancel the meeting in advance. Cancelled meetings and meetings the prospect does not attend are not charged. If such a meeting is rescheduled and takes place, it is charged.",
     ],
   },
   {
     title: "4. Invoicing",
     body: [
-      "Each invoice for attended meetings lists the name and company of the prospects. The Client may raise objections by email within 3 business days of receiving the invoice. Scalar credits justified objections. After that, the invoice is deemed accepted.",
+      "Each invoice for qualified meetings lists the name, position and company of the prospects. The Client may raise objections by email within 3 business days of receiving the invoice. An objection is justified if the meeting does not meet the definition in section 3. Scalar credits justified objections. After that, the invoice is deemed accepted.",
       "If payment is late, Scalar may pause its services until payment is received.",
     ],
   },
@@ -129,31 +139,39 @@ const sectionsEn = [
     ],
   },
   {
-    title: "7. End of Agreement",
+    title: "7. Legal Compliance",
+    body: [
+      "The Client decides whether and to which target group outreach is sent in its name. The Client is aware that advertising without the recipient’s prior consent, including to businesses, may be unlawful under Section 7 of the German Unfair Competition Act (UWG) and comparable laws of other countries, and may result in cease-and-desist letters, injunctions and damages claims. Scalar does not owe a legal review of the campaigns.",
+      "The Client indemnifies Scalar against third-party claims arising from the agreed outreach, including reasonable legal defense costs.",
+      "Scalar identifies the sender in every message, honors objections from recipients without undue delay and permanently excludes them from further outreach.",
+    ],
+  },
+  {
+    title: "8. End of Agreement",
     body: [
       "Meetings booked before the agreement ends and held within 14 days afterwards are charged. The right to terminate for cause remains unaffected.",
     ],
   },
   {
-    title: "8. Ownership",
+    title: "9. Ownership",
     body: [
       "When the agreement ends, the Client owns all contact lists, messages and optimized profile texts created for it. Sending domains containing the Client’s name are transferred to the Client on request; otherwise they are shut down and not used for third parties. Mailboxes, software and additional LinkedIn profiles provided by Scalar remain with Scalar.",
     ],
   },
   {
-    title: "9. Liability",
+    title: "10. Liability",
     body: [
       "The Client is responsible for the accuracy of the content it approves. Scalar’s liability is limited to the fees the Client paid in the two months before the damage occurred. This does not apply to intent, gross negligence or injury to life, body or health. Scalar is not liable for lost profits or indirect damages, to the extent permitted by law.",
     ],
   },
   {
-    title: "10. Data Protection and Confidentiality",
+    title: "11. Data Protection and Confidentiality",
     body: [
       "Both parties comply with applicable data protection laws. Where required, they enter into a data processing agreement. Both parties keep the other party’s non-public business information confidential and use it only to perform the agreement.",
     ],
   },
   {
-    title: "11. Final Provisions",
+    title: "12. Final Provisions",
     body: [
       "The agreement and these terms constitute the entire agreement between the parties. Changes must be made in text form; email is sufficient. If any provision is invalid, the rest remains valid. These terms are governed by the laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods. Place of jurisdiction is Scalar’s registered place of business.",
     ],
@@ -165,7 +183,7 @@ const content = {
     back: "Zurück zur Startseite",
     home: "/de",
     title: "Allgemeine Geschäftsbedingungen",
-    meta: "Henrik Freisleben („Scalar“) · Stand: 02.12.2026",
+    meta: "Henrik Freisleben („Scalar“) · Stand: 07.12.2026",
     switchLabel: "English version",
     switchHref: "/terms",
     sections: sectionsDe,
@@ -174,7 +192,7 @@ const content = {
     back: "Back to Home",
     home: "/",
     title: "General Terms and Conditions",
-    meta: "Henrik Freisleben (“Scalar”) · Version: December 2, 2026",
+    meta: "Henrik Freisleben (“Scalar”) · Version: December 7, 2026",
     switchLabel: "Deutsche Fassung",
     switchHref: "/agb",
     sections: sectionsEn,
