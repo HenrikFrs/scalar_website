@@ -22,7 +22,7 @@ export const home = {
       // Soft hyphens (­), so the long compounds can break on phones
       title:
         "Erfolgs­basierte Termin-Engine für B2B-Neu­kunden­gewinnung.",
-      lead: "Wir finden die Entscheider, starten die Gespräche, fassen nach und buchen warme Leads in deinen Kalender. Dein Sales-Team hält nur die Meetings.",
+      lead: "Wir finden die Entscheider, starten die Gespräche, fassen nach und buchen warme Leads in deinen Kalender. Du zahlst nur pro qualifiziertem Sales-Call, der auch stattfindet.",
       clients: "Ausgewählte Kunden",
     },
 
@@ -332,7 +332,7 @@ export const home = {
     hero: {
       tag: "For B2B sales teams",
       title: "A performance-based meeting engine for B2B client acquisition.",
-      lead: "We find the decision-makers, start the conversations, follow up and book warm leads into your calendar. Your sales team just takes the meetings.",
+      lead: "We find the decision-makers, start the conversations, follow up and book warm leads into your calendar. You only pay per qualified sales call that shows up.",
       clients: "Selected clients",
     },
 
