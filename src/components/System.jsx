@@ -23,7 +23,7 @@ const steps = [
     label: "Building reliable sending infrastructure",
     illustration: "infrastructure",
     checklist: [
-      "Dedicated sending domains with 25 inboxes each",
+      "Dedicated sending domains with 3 inboxes each",
       "Enterprise-grade Microsoft Entra infrastructure",
       "Warmed 2 weeks before launch",
     ],

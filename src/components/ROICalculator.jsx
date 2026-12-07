@@ -463,7 +463,8 @@ const ROICalculator = ({
                         {EMAILS_PER_DOMAIN.toLocaleString("en-US")} emails/month,
                         so {emailsSent.toLocaleString("en-US")} emails need{" "}
                         {domains} domains. A
-                        domain costs ${INBOX_COST_PER_DOMAIN} for inboxes + $
+                        domain costs ${INBOX_COST_PER_DOMAIN.toFixed(2)} for
+                        inboxes + $
                         {DOMAIN_PRICE} ÷ {DOMAIN_ROTATION_MONTHS} months
                         (rotation).
                       </p>

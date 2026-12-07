@@ -112,10 +112,10 @@ export const home = {
       visuals: {
         infrastructure: {
           domain: "Domain",
-          inboxes: "25 Postfächer",
+          inboxes: "3 Postfächer",
           sending: "Versand",
           label:
-            "Eine Domain mit 25 Postfächern, die jeweils gleichmäßig E-Mails versenden",
+            "Eine Domain mit 3 Postfächern, die jeweils gleichmäßig E-Mails versenden",
         },
         targeting: {
           legend: { fit: "Passt", out: "Passt nicht", dnc: "Ausgeschlossen" },
@@ -144,10 +144,11 @@ export const home = {
           what: [
             "Neue Domains unter deiner Marke, damit Cold Email nie die Reputation deiner Hauptdomain berührt",
             "Viele Domains statt einer, damit die anderen weiter senden, wenn die Reputation einer Domain leidet",
-            "25 Postfächer pro Domain, damit sich das Volumen verteilt und kein Postfach zu viel sendet",
+            "3 Postfächer pro Domain, damit sich das Volumen verteilt und weder Domain noch Postfach zu viel sendet",
+            "Postfächer bei Google Workspace und Microsoft 365, damit jede E-Mail von einem etablierten Anbieter kommt",
             "Authentifizierungs-Einträge korrekt eingerichtet, damit Anbieter prüfen können, dass jede E-Mail wirklich von dir kommt",
             "14 Tage Warmup für jedes Postfach, damit jedes schon eine Versandhistorie hat, bevor die erste Cold Email rausgeht",
-            "Höchstens 3 E-Mails pro Postfach und Tag, damit jeder Absender wie ein Mensch wirkt und nicht wie ein Massenversender",
+            "Höchstens 10 E-Mails pro Postfach und Tag, damit jeder Absender wie ein Mensch wirkt und nicht wie ein Massenversender",
             "Tägliche Kontrolle von Warmup-Reputation, Bounce-Rate und Antwortrate, damit wir nie von verbrannten Domains weitersenden",
           ],
         },
@@ -210,7 +211,7 @@ export const home = {
         {
           title: "Versand-Infrastruktur",
           description:
-            "Neue Domains unter deiner Marke mit je 25 Postfächern, 14 Tage aufgewärmt. Deine Hauptdomain bleibt unberührt.",
+            "Neue Domains unter deiner Marke mit je 3 Postfächern bei Google Workspace oder Microsoft 365, 14 Tage aufgewärmt. Deine Hauptdomain bleibt unberührt.",
         },
         {
           title: "List-Building und Verifizierung",
@@ -420,10 +421,10 @@ export const home = {
       visuals: {
         infrastructure: {
           domain: "Domain",
-          inboxes: "25 inboxes",
+          inboxes: "3 inboxes",
           sending: "Sending",
           label:
-            "One domain with 25 inboxes, each sending a steady flow of emails",
+            "One domain with 3 inboxes, each sending a steady flow of emails",
         },
         targeting: {
           legend: { fit: "Fit", out: "No fit", dnc: "Excluded" },
@@ -451,10 +452,11 @@ export const home = {
           what: [
             "New branded domains, so cold email never touches your main domain's reputation",
             "Many domains instead of one, so if one domain's reputation takes a hit, the rest keep sending",
-            "25 inboxes per domain, so the volume is spread out and no single inbox sends too much",
+            "3 inboxes per domain, so the volume is spread out and no single domain or inbox sends too much",
+            "Inboxes on Google Workspace and Microsoft 365, so every email comes from an established provider",
             "Authentication records set up correctly, so providers can verify every email really comes from you",
             "A 14-day warmup for every inbox, so each one has a sending history before the first cold email",
-            "No more than 3 emails per inbox a day, so every sender looks like a person, not a bulk sender",
+            "No more than 10 emails per inbox a day, so every sender looks like a person, not a bulk sender",
             "Daily checks of warmup reputation, bounce rate and reply rate, so we never keep sending from burnt domains",
           ],
         },
@@ -516,7 +518,7 @@ export const home = {
         {
           title: "Sending infrastructure",
           description:
-            "New branded domains with 25 inboxes each, warmed for 14 days. Your main domain is never touched.",
+            "New branded domains with 3 Google Workspace or Microsoft 365 inboxes each, warmed for 14 days. Your main domain is never touched.",
         },
         {
           title: "List building and verification",

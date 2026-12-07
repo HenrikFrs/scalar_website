@@ -9,7 +9,7 @@ export const details = {
     what: [
       "New branded domains, so cold email never touches your main domain's reputation",
       "Many domains instead of one, so if one domain's reputation takes a hit, the rest keep sending",
-      "25 inboxes per domain, so the volume is spread out and no single inbox sends too much",
+      "3 inboxes per domain, so the volume is spread out and no single domain or inbox sends too much",
       "Authentication records set up correctly on Microsoft's enterprise infrastructure, so providers can verify every email really comes from you",
       "A 14-day warmup for every inbox, so each one has a sending history before the first cold email",
       "No more than 3 emails per inbox a day, so every sender looks like a person, not a bulk sender",

@@ -39,20 +39,21 @@ const rand = (n) => {
   return x - Math.floor(x);
 };
 
-// 1. One domain feeds a 5×5 block of inboxes, which send in a steady flow
+// 1. One domain feeds a column of 3 inboxes, which send in a steady flow
 export const InfraVisual = ({
   domain = "Domain",
-  inboxes = "25 inboxes",
+  inboxes = "3 inboxes",
   sending = "Sending",
-  label = "One domain with 25 inboxes, each sending a steady flow of emails",
+  label = "One domain with 3 inboxes, each sending a steady flow of emails",
 }) => {
-  const size = 14;
-  const step = 22;
+  const size = 18;
+  const step = 36;
   const gx = 172;
-  const gy = 120 - (4 * step + size) / 2; // Grid centred on the domain
-  const rows = [0, 1, 2, 3, 4];
+  const rows = [0, 1, 2];
+  const last = rows.length - 1;
+  const gy = 120 - (last * step + size) / 2; // Column centred on the domain
   const rowY = (r) => gy + r * step + size / 2;
-  const gridRight = gx + 4 * step + size;
+  const gridRight = gx + size;
 
   return (
     <Frame label={label}>
@@ -63,39 +64,25 @@ export const InfraVisual = ({
 
       {/* Branches to each row of inboxes */}
       <path
-        d={`M84 120H148M148 ${rowY(0)}V${rowY(4)}${rows
+        d={`M84 120H148M148 ${rowY(0)}V${rowY(last)}${rows
           .map((r) => `M148 ${rowY(r)}H${gx - 6}`)
           .join("")}`}
         className="fill-none stroke-foreground/20"
       />
 
-      {/* Inboxes; some are mid-send and glow */}
-      {rows.map((r) =>
-        rows.map((c) => {
-          const i = r * 5 + c;
-          const lit = rand(i + 3) > 0.55;
-          return (
-            <rect
-              key={i}
-              x={gx + c * step}
-              y={gy + r * step}
-              width={size}
-              height={size}
-              className={
-                lit
-                  ? "fill-brand viz-pulse"
-                  : "fill-none stroke-foreground/20"
-              }
-              style={
-                lit
-                  ? { animationDelay: `${(-rand(i + 40) * 3).toFixed(2)}s` }
-                  : undefined
-              }
-            />
-          );
-        }),
-      )}
-      <Label x={gx + (4 * step + size) / 2} y={gy + 4 * step + size + 28}>
+      {/* Inboxes, all sending, pulsing out of step */}
+      {rows.map((r) => (
+        <rect
+          key={r}
+          x={gx}
+          y={gy + r * step}
+          width={size}
+          height={size}
+          className="fill-brand viz-pulse"
+          style={{ animationDelay: `${(-rand(r + 40) * 3).toFixed(2)}s` }}
+        />
+      ))}
+      <Label x={gx + size / 2} y={gy + last * step + size + 28}>
         {inboxes}
       </Label>
 
@@ -113,7 +100,7 @@ export const InfraVisual = ({
           />
         </g>
       ))}
-      <Label x={440} y={gy + 4 * step + size + 28} anchor="end">
+      <Label x={440} y={gy + last * step + size + 28} anchor="end">
         {sending}
       </Label>
     </Frame>

@@ -57,10 +57,9 @@ const copy = {
     volumeTip: (perLead, leads) =>
       `Wie viele Cold Emails die Kampagnen insgesamt versenden. Jeder Kontakt bekommt ${perLead} E-Mails, so erreichst du ${leads} Kontakte pro Monat.`,
     performance: "Kampagnen-Performance",
-    performanceDisplay: (tier, n) => `${tier} · 1 Interessent / ${n} Kontakte`,
-    tiers: ["Stark", "Durchschnitt", "Unterdurchschnittlich"],
+    performanceDisplay: (n) => `1 Interessent / ${n} Kontakte`,
     performanceTip:
-      "Wie viele Kontakte es für einen Interessenten braucht. Starke Kampagnen schaffen 1 auf 600 oder besser, durchschnittliche etwa 1 auf 750, schwache 1 auf 950 oder mehr. Die Performance hängt vor allem vom Angebot ab: wie stark der Product-Market-Fit ist, ob es überzeugende Referenzen gibt, ob das Angebot konkrete, messbare Ergebnisse verspricht und ob es eine Garantie oder Risikoumkehr gibt.",
+      "Wie viele Kontakte es für einen Interessenten braucht. Im DACH-Raum sind die Postfächer weniger überlaufen: Dort schafft eine durchschnittliche Kampagne etwa 1 auf 200, eine starke 1 auf 150 oder besser. In den USA liegt der Durchschnitt eher bei 1 auf 750. Die Performance hängt vor allem vom Angebot ab: wie stark der Product-Market-Fit ist, ob es überzeugende Referenzen gibt, ob das Angebot konkrete, messbare Ergebnisse verspricht und ob es eine Garantie oder Risikoumkehr gibt.",
     interest: "Interessenten",
     booking: "Buchungsrate",
     bookingDisplay: (p, n) => `${p} · ${n} gebuchte Termine`,
@@ -109,10 +108,9 @@ const copy = {
     volumeTip: (perLead, leads) =>
       `The total number of cold emails your campaigns send. Each contact gets ${perLead} emails, so this reaches ${leads} contacts per month.`,
     performance: "Campaign performance",
-    performanceDisplay: (tier, n) => `${tier} · 1 lead / ${n} contacts`,
-    tiers: ["Strong", "Average", "Below average"],
+    performanceDisplay: (n) => `1 lead / ${n} contacts`,
     performanceTip:
-      "How many contacts it takes to generate one interested lead. Strong campaigns see 1 in 600 or better, average ones around 1 in 750, weak ones 1 in 950 or more. Performance depends mostly on the offer: how strong the product-market fit is, whether there are convincing case studies, whether the offer makes specific, measurable claims and whether there is a guarantee or risk reversal.",
+      "How many contacts it takes to generate one interested lead. Inboxes in Germany, Austria and Switzerland are far less crowded: an average campaign there sees around 1 in 200, a strong one 1 in 150 or better. In the US, average is closer to 1 in 750. Performance depends mostly on the offer: how strong the product-market fit is, whether there are convincing case studies, whether the offer makes specific, measurable claims and whether there is a guarantee or risk reversal.",
     interest: "Interested prospects",
     booking: "Booking rate",
     bookingDisplay: (p, n) => `${p} · ${n} booked meetings`,
@@ -151,17 +149,27 @@ const copy = {
   },
 };
 
-// Contacts per interested lead, upper bound of each tier (lower is better)
-const PERFORMANCE_TIERS = [600, 900, Infinity];
+// Contacts per interested lead the performance slider can pick, from 1 in 50
+// to 1 in 1,000. The steps widen as the numbers grow, so the DACH range
+// (around 1 in 200) gets enough of the track next to the US range (around 1
+// in 750): 50–300 in steps of 10, 300–600 in 25, 600–1,000 in 50
+const PERFORMANCE_STOPS = [
+  ...Array.from({ length: 26 }, (_, i) => 50 + i * 10),
+  ...Array.from({ length: 12 }, (_, i) => 325 + i * 25),
+  ...Array.from({ length: 8 }, (_, i) => 650 + i * 50),
+];
+const DEFAULT_CONTACTS_PER_LEAD = 500;
 
 // Calculator inputs and everything derived from them
 const useColdEmailModel = () => {
-  const [messagesSent, setMessagesSent] = useState(10000 * SENDING_DAYS);
-  const [contactsPerLead, setContactsPerLead] = useState(750);
+  const [messagesSent, setMessagesSent] = useState(5000 * SENDING_DAYS);
+  const [contactsPerLead, setContactsPerLead] = useState(
+    DEFAULT_CONTACTS_PER_LEAD,
+  );
   const [bookingRate, setBookingRate] = useState(40);
   const [showRate, setShowRate] = useState(85);
   const [closeRate, setCloseRate] = useState(25);
-  const [ltv, setLtv] = useState(30000);
+  const [ltv, setLtv] = useState(50000);
 
   const leadsReached = messagesSent / EMAILS_PER_LEAD;
   const interestedLeads = leadsReached / Math.max(contactsPerLead, 1);
@@ -216,8 +224,6 @@ const EmailROI = ({ lang = "de" }) => {
     return () => ctx.revert();
   }, []);
 
-  const tier =
-    t.tiers[PERFORMANCE_TIERS.findIndex((max) => m.contactsPerLead <= max)];
 
   const stats = [
     { label: t.reached, value: fmtInt(m.leadsReached) },
@@ -247,8 +253,8 @@ const EmailROI = ({ lang = "de" }) => {
                   fmtInt(Math.round(m.messagesSent / SENDING_DAYS)),
                   fmtInt(m.messagesSent),
                 )}
-                min={1000 * SENDING_DAYS}
-                max={20000 * SENDING_DAYS}
+                min={0}
+                max={10000 * SENDING_DAYS}
                 step={100 * SENDING_DAYS}
                 onChange={m.setMessagesSent}
                 note={t.volumeNote(m.domains, fmtInt(m.inboxes))}
@@ -256,12 +262,12 @@ const EmailROI = ({ lang = "de" }) => {
               />
               <SliderField
                 label={t.performance}
-                value={m.contactsPerLead}
-                display={t.performanceDisplay(tier, fmtInt(m.contactsPerLead))}
-                min={100}
-                max={1500}
-                step={50}
-                onChange={m.setContactsPerLead}
+                value={PERFORMANCE_STOPS.indexOf(m.contactsPerLead)}
+                display={t.performanceDisplay(fmtInt(m.contactsPerLead))}
+                min={0}
+                max={PERFORMANCE_STOPS.length - 1}
+                step={1}
+                onChange={(i) => m.setContactsPerLead(PERFORMANCE_STOPS[i])}
                 tooltip={t.performanceTip}
               />
               <SliderField
