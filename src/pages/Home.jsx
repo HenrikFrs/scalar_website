@@ -9,7 +9,6 @@ import { CAL_SECTION_ID } from "../lib/cal";
 import { SystemSteps } from "../components/System";
 import LiveReplies from "../components/LiveReplies";
 import Testimonials from "../components/Testimonials";
-import EmailROI from "../components/EmailROI";
 import {
   InfraVisual,
   MessagingVisual,
@@ -343,7 +342,6 @@ const Home = ({ lang = "en" }) => {
       <System t={t.system} id={ids.system} />
       <Services t={t.services} id={ids.services} />
       <Onboarding t={t.onboarding} id={ids.process} />
-      <EmailROI lang={lang} />
       {/* Without `replies`, it shows the cold email replies */}
       <LiveReplies {...t.replies} />
       <Testimonials {...t.testimonials} />

@@ -14,6 +14,7 @@ export const useLang = () => langOf(useLocation().pathname);
 const PAIRS = [
   ["/de", "/"],
   ["/agb", "/terms"],
+  ["/de/roi-calculator", "/roi-calculator"],
 ];
 export const otherLangPath = (pathname) => {
   for (const [de, en] of PAIRS) {

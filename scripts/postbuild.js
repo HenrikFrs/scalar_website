@@ -29,6 +29,8 @@ const ROUTES = [
   ["terms", "en", "Scalar | Terms"],
   ["imprint", "en", "Scalar | Imprint"],
   ["privacy-policy", "en", "Scalar | Privacy Policy"],
+  ["roi-calculator", "en", "Scalar | ROI calculator"],
+  ["de/roi-calculator", "de", "Scalar | ROI-Rechner"],
 ];
 
 for (const [route, lang, title] of ROUTES) {

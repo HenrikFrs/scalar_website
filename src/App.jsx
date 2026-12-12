@@ -17,6 +17,7 @@ import ColdEmail from "./pages/ColdEmail";
 import Impressum from "./pages/Impressum";
 import Datenschutz from "./pages/Datenschutz";
 import AGB from "./pages/AGB";
+import ROI from "./pages/ROI";
 import CookieBanner from "./components/CookieBanner";
 import { home, navLinks } from "./content/home";
 import { otherLangPath, useLang } from "./lib/lang";
@@ -85,6 +86,9 @@ const Layout = () => {
           {/* The old address of the English main page */}
           <Route path="/en" element={<Navigate to={`/${hash}`} replace />} />
           <Route path="/cold-email" element={<ColdEmail />} />
+          {/* Not linked anywhere on the site */}
+          <Route path="/roi-calculator" element={<ROI lang="en" />} />
+          <Route path="/de/roi-calculator" element={<ROI lang="de" />} />
           {/* The old address of the LinkedIn page */}
           <Route path="/linkedin" element={<Navigate to={`/${hash}`} replace />} />
           <Route path="/imprint" element={<Impressum />} />
