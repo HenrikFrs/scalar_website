@@ -25,13 +25,13 @@ const campaigns = [
 ];
 
 // One campaign: label and result above its dashboard screenshot
-const CampaignRow = ({ label, stat, image, width, height, alt }) => (
+const CampaignRow = ({ label, stat, image, width, height, alt, compact }) => (
   <div className="p-6 md:p-8 flex flex-col gap-4">
-    <div className="flex flex-col gap-3">
-      <span className="pill-tag w-fit">{label}</span>
+    <div className={`flex flex-col gap-3 ${compact ? "items-center text-center" : ""}`}>
+      {label && <span className="pill-tag w-fit">{label}</span>}
       <h3 className="type-title text-heading">{stat}</h3>
     </div>
-    <div className="border border-borderLight">
+    <div className={`border border-borderLight ${compact ? "w-full max-w-[1000px] mx-auto" : ""}`}>
       <img
         src={`${import.meta.env.BASE_URL}${image}`}
         alt={alt}
@@ -44,7 +44,15 @@ const CampaignRow = ({ label, stat, image, width, height, alt }) => (
   </div>
 );
 
-const CampaignResults = () => {
+// Default copy is the cold email page's; the main page passes its own
+const CampaignResults = ({
+  items = campaigns,
+  eyebrow = "Campaign Screenshots",
+  title = "Selected client campaigns",
+  accent,
+  description,
+  compact = false, // smaller screenshots
+}) => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -69,13 +77,15 @@ const CampaignResults = () => {
     <Section id="campaigns" ref={sectionRef}>
       <SectionHeader
         className="cr-element"
-        eyebrow="Campaign Screenshots"
-        title="Selected client campaigns"
+        eyebrow={eyebrow}
+        title={title}
+        accent={accent}
+        description={description}
       />
       <div className="frame-body">
         <div className="cr-element border border-borderLight divide-y divide-borderLight">
-          {campaigns.map((campaign) => (
-            <CampaignRow key={campaign.image} {...campaign} />
+          {items.map((campaign) => (
+            <CampaignRow key={campaign.image} {...campaign} compact={compact} />
           ))}
         </div>
       </div>

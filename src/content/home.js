@@ -8,7 +8,6 @@ export const home = {
     home: "/de",
     nav: [
       { label: "System", id: "system" },
-      { label: "Leistungen", id: "leistungen" },
       { label: "Ablauf", id: "ablauf" },
       { label: "FAQ", id: "faq" },
     ],
@@ -19,10 +18,31 @@ export const home = {
     hero: {
       tag: "Für B2B-Sales-Teams",
       // Soft hyphens (­), so the long compounds can break on phones
-      title:
-        "Erfolgs­basierte Termin-Engine für B2B-Neu­kunden­gewinnung.",
+      title: "Erfolgs­basierte Termin-Engine für B2B-Neu­kunden­gewinnung.",
       lead: "Wir finden die Entscheider, starten die Gespräche, fassen nach und buchen warme Leads in deinen Kalender. Du zahlst nur pro qualifiziertem Sales-Call, der auch stattfindet.",
       clients: "Ausgewählte Kunden",
+    },
+
+    results: {
+      eyebrow: "Kampagnenergebnisse",
+      title: "Echte Kampagnen,",
+      accent: "echte Zahlen",
+      items: [
+        {
+          stat: "227 positive Antworten und 84 Sales-Calls",
+          image: "campaign_results1.png",
+          width: 1466,
+          height: 182,
+          alt: "Kampagnen-Dashboard: 46.918 E-Mails an 24.194 Leads, 2.543 Antworten bei 10,51 % Antwortrate und 227 positive Antworten.",
+        },
+        {
+          stat: "86 positive Antworten und 31 Sales-Calls",
+          image: "campaign_results2.png",
+          width: 1467,
+          height: 184,
+          alt: "Kampagnen-Dashboard: 33.694 E-Mails an 21.636 Leads, 570 Antworten bei 2,63 % Antwortrate und 86 positive Antworten.",
+        },
+      ],
     },
 
     onboarding: {
@@ -67,16 +87,6 @@ export const home = {
       moreLabel: "Mehr erfahren",
       steps: [
         {
-          category: "Infrastruktur",
-          label: "Eine zuverlässige Versand-Infrastruktur",
-          illustration: "infrastructure",
-          checklist: [
-            "Versandvolumen auf mehrere Domains und Postfächer verteilt",
-            "Zwei Wochen vor dem Start aufgewärmt",
-            "Tägliche Überwachung der Performance, schwache Postfächer werden ersetzt",
-          ],
-        },
-        {
           category: "Zielgruppe",
           label: "Die richtigen Entscheider zum richtigen Zeitpunkt",
           illustration: "targeting",
@@ -97,6 +107,16 @@ export const home = {
           ],
         },
         {
+          category: "Infrastruktur",
+          label: "Eine zuverlässige Versand-Infrastruktur",
+          illustration: "infrastructure",
+          checklist: [
+            "Versandvolumen auf mehrere Domains und Postfächer verteilt",
+            "Zwei Wochen vor dem Start aufgewärmt",
+            "Tägliche Überwachung der Performance, schwache Postfächer werden ersetzt",
+          ],
+        },
+        {
           category: "Speed-to-Lead",
           label: "Antwort in Minuten, nicht in Tagen",
           illustration: "reply",
@@ -110,26 +130,34 @@ export const home = {
       // Props for the diagrams in SystemVisuals
       visuals: {
         infrastructure: {
-          domain: "Domain",
-          inboxes: "3 Postfächer",
-          sending: "Versand",
+          sending: "Versendet",
+          paused: "Pausiert",
+          replaced: "Ersetzt",
           label:
-            "Eine Domain mit 3 Postfächern, die jeweils gleichmäßig E-Mails versenden",
+            "Eigene Versand-Domains mit je zwei Postfächern, die die E-Mails versenden",
         },
         targeting: {
-          legend: { fit: "Passt", out: "Passt nicht", dnc: "Ausgeschlossen" },
+          sources: ["Folgen Wettbewerb", "Reagieren auf Posts", "Stellen dafür aus", "Lookalikes"],
+          list: "Deine Liste",
           label:
-            "Jeder Entscheider im Markt wird gegen das Idealkundenprofil geprüft",
+            "Menschen, gefunden über Signale und Lookalikes deiner besten Kunden, gesammelt in einer Liste",
         },
         messaging: {
+          subject: "Betreff",
+          subjectText: "Eure 3 offenen SDR-Stellen",
+          greeting: "Hallo Dana,",
+          personalText: "Northwind hat gerade drei offene SDR-Stellen.",
+          personal: "Personalisiert",
+          variant: "Variante",
           label:
-            "Nachrichtenvarianten im Vergleich nach Antwortrate; die beste wird ausgebaut",
+            "Eine E-Mail mit personalisiertem Einstieg, getestet in zwei Varianten; Variante B antwortet besser und ist ausgewählt",
         },
         reply: {
-          names: ["Antwort", "Rückmeldung", "Termin"],
-          time: "15 min",
-          label:
-            "Eine Antwort bekommt innerhalb von 15 Minuten eine Rückmeldung und wird zu einem gebuchten Termin",
+          themText: ["Klingt interessant. Wie würde das", "bei uns aussehen?"],
+          us: "Du",
+          usText: ["Gerne zeige ich es dir.", "Passt Donnerstag um 14 Uhr?"],
+          gapLabel: "Beantwortet in 12 Min.",
+          label: "Ein Interessent antwortet und bekommt zwölf Minuten später eine Rückmeldung",
         },
       },
       // Pop-up copy, keyed by illustration
@@ -320,8 +348,7 @@ export const home = {
     home: "/",
     nav: [
       { label: "System", id: "system" },
-      { label: "Services", id: "services" },
-      { label: "Process", id: "process" },
+      { label: "Timeline", id: "process" },
       { label: "FAQ", id: "faq" },
     ],
     cta: "Book a strategy call",
@@ -334,40 +361,71 @@ export const home = {
       clients: "Selected clients",
     },
 
+    results: {
+      eyebrow: "Campaign results",
+      title: "Real campaigns,",
+      accent: "real numbers",
+      items: [
+        {
+          stat: "227 positive replies and 84 sales calls",
+          image: "campaign_results1.png",
+          width: 1466,
+          height: 182,
+          alt: "Campaign dashboard: 46,918 emails sent to 24,194 leads, 2,543 replies at a 10.51% reply rate, and 227 positive replies.",
+        },
+        {
+          stat: "86 positive replies and 31 sales calls",
+          image: "campaign_results2.png",
+          width: 1467,
+          height: 184,
+          alt: "Campaign dashboard: 33,694 emails sent to 21,636 leads, 570 replies at a 2.63% reply rate, and 86 positive replies.",
+        },
+      ],
+    },
+
     onboarding: {
-      eyebrow: "Process",
+      eyebrow: "The timeline",
       title: "Live in",
       accent: "two weeks",
       description:
-        "Fourteen days from the onboarding form to your first campaign: the time new inboxes need to warm up. After 30 days, you know which variant works best.",
+        "First campaign live in 14 days, a clear winner by day 30.",
       steps: [
         {
           day: "Day 1",
           title: "Fill out the onboarding form",
-          description:
-            "Ten minutes. You tell us who you sell to, what you sell and which existing customers we should exclude. The same day, we set up your sending infrastructure and the 14-day warmup begins.",
+          bullets: [
+            "10-minute onboarding form",
+            "Who you sell to, what you sell, who to exclude",
+            "Infrastructure set up, warmup starts",
+          ],
         },
         {
           day: "Day 14",
           title: "Approve and go live",
-          description:
-            "In the onboarding call we go through everything together: the warmed-up infrastructure, a vetted target list and the first variants. Once you approve, the campaigns go live and we start validating the variants.",
+          bullets: [
+            "Onboarding call to review everything",
+            "You approve the list and first variants",
+            "Campaigns go live",
+          ],
         },
         {
           day: "Day 30",
           title: "Scale the winner",
-          description:
-            "The best variant is clear and gets most of the volume from now on. With the rest, we test new variants that try to beat it.",
+          bullets: [
+            "The best variant is clear",
+            "It gets most of the volume",
+            "New variants are tested against it",
+          ],
         },
       ],
     },
 
     system: {
-      eyebrow: "The System",
-      title: "A clear process, from targeting",
-      accent: "to the meeting",
+      eyebrow: "How it works",
+      title: "A repeatable process for",
+      accent: "qualified meetings every week",
       description:
-        "Four steps, each built so that the right people see your offer and reply to it.",
+        "We handle everything from finding the right people to booking the call. You just show up to the meeting.",
       detailLabels: {
         why: "Why it matters",
         how: "How we solve it",
@@ -376,68 +434,73 @@ export const home = {
       moreLabel: "Learn more",
       steps: [
         {
+          category: "Signals",
+          label: "We find the right people at the right time",
+          illustration: "targeting",
+          checklist: [
+            "Signals first: people following or engaging with you and your competitors, hiring for what you sell or visiting your website",
+            "The rest: companies closest to your ideal customer",
+            "Every website screened for fit before first contact",
+          ],
+        },
+        {
+          category: "Copy",
+          label: "We write each email for the person getting it",
+          illustration: "messaging",
+          checklist: [
+            "Every message looks different",
+            "Personalization that ties back to your pitch",
+            "Variants always run in parallel, the winner gets most of the volume",
+          ],
+        },
+        {
           category: "Infrastructure",
-          label: "Building reliable sending infrastructure",
+          label: "We make sure your emails land in the inbox",
           illustration: "infrastructure",
           checklist: [
             "Sending volume distributed across multiple domains and inboxes",
-            "Warmed 2 weeks before launch",
-            "Daily performance monitoring and replacement",
+            "Warmed two weeks before launch",
+            "Checking your sending domains daily and replacing any that run into trouble",
           ],
         },
         {
-          category: "Targeting",
-          label: "The right decision-makers at the right time",
-          illustration: "targeting",
-          checklist: [
-            "Lists built from current signals: open roles, new hires, funding rounds, expansion",
-            "Every contact checked against your ideal customer profile",
-            "Existing customers and exclusions removed from the list",
-          ],
-        },
-        {
-          category: "Message-market fit",
-          label: "Value from the very first message",
-          illustration: "messaging",
-          checklist: [
-            "Your offer positioned to deliver value right away",
-            "Several variants run in parallel, the best one gets the volume",
-            "Targeting and messaging sharpened every week",
-          ],
-        },
-        {
-          category: "Speed-to-lead",
-          label: "Replies in minutes, not days",
+          category: "Replies",
+          label: "We reply in minutes, while interest is high",
           illustration: "reply",
           checklist: [
             "We reply within 15 minutes",
-            "Every message written by a real person",
-            "Follow-ups until there's a clear no or a meeting in the calendar",
+            "Follow-ups until there's a clear answer",
+            "Your team can see every conversation",
+          ],
+        },
+        {
+          category: "Meetings",
+          label: "Meetings land, feedback flows back",
+          illustration: "meetings",
+          checklist: [
+            "Booked on your calendar, not ours",
+            "Targeting and copy refined every week, based on results and lead quality",
+            "A weekly report on what's working and what isn't",
           ],
         },
       ],
       visuals: {
         infrastructure: {
-          domain: "Domain",
-          inboxes: "3 inboxes",
-          sending: "Sending",
           label:
-            "One domain with 3 inboxes, each sending a steady flow of emails",
+            "Separate sending domains, each with two inboxes that send the emails",
         },
         targeting: {
-          legend: { fit: "Fit", out: "No fit", dnc: "Excluded" },
+          sources: ["Follow competitors", "Engage with posts", "Hiring for it", "Lookalikes"],
+          list: "Your list",
           label:
-            "Every decision-maker in the market checked against the ideal customer profile",
+            "People found through signals and lookalikes of your best customers, gathered into one list",
         },
         messaging: {
           label:
-            "Message variants compared by reply rate; the best one gets scaled",
+            "An email with a personalized opening, tested as two variants; variant B replies better and is selected",
         },
         reply: {
-          names: ["Reply", "Response", "Meeting"],
-          time: "15 min",
-          label:
-            "A reply gets a response within 15 minutes and turns into a booked meeting",
+          label: "A prospect replies and gets an answer twelve minutes later",
         },
       },
       details: {

@@ -371,3 +371,310 @@ export const ProfileVisual = ({
     </Frame>
   );
 };
+
+// 2b. Finding the right people: signal sources and lookalikes all feed
+//     one list of people worth contacting
+export const ListVisual = ({
+  sources = ["Follow competitors", "Engage with posts", "Hiring for it", "Lookalikes"],
+  list = "Your list",
+  label = "People found through signals and lookalikes of your best customers, gathered into one list",
+}) => {
+  const ys = [56, 96, 136, 176];
+  const dotX = 184;
+  const boxX = 300;
+  const boxY = 36;
+  const boxW = 140;
+  const rowY = (i) => boxY + 26 + i * 30;
+  return (
+    <Frame label={label}>
+      {/* Sources */}
+      {sources.map((s, i) => {
+        const lookalike = i === sources.length - 1;
+        return (
+          <g key={s}>
+            <Label x={40} y={ys[i] + 4} anchor="start" className={lookalike ? "fill-muted" : "fill-foreground"}>
+              {s}
+            </Label>
+            <rect
+              x={dotX - 4}
+              y={ys[i] - 4}
+              width="8"
+              height="8"
+              className={lookalike ? "fill-none stroke-foreground/40" : "fill-brand"}
+            />
+            {/* Into the list */}
+            <path
+              d={`M${dotX + 4} ${ys[i]}C${dotX + 60} ${ys[i]} ${boxX - 60} ${rowY(i + 0.5)} ${boxX} ${rowY(i + 0.5)}`}
+              className="fill-none stroke-foreground/15"
+            />
+            <path
+              d={`M${dotX + 4} ${ys[i]}C${dotX + 60} ${ys[i]} ${boxX - 60} ${rowY(i + 0.5)} ${boxX} ${rowY(i + 0.5)}`}
+              className="fill-none stroke-brand viz-flow"
+              style={{ animationDelay: `${(-i * 0.65).toFixed(2)}s` }}
+            />
+          </g>
+        );
+      })}
+
+      {/* The list: one row per person */}
+      <rect x={boxX} y={boxY} width={boxW} height={168} className="fill-background stroke-foreground/30" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <rect x={boxX + 14} y={rowY(i) - 6} width="12" height="12" className={i < 4 ? "fill-brand" : "fill-foreground/20"} />
+          <rect x={boxX + 36} y={rowY(i) - 5} width={[64, 52, 72, 58, 46][i]} height="4" className="fill-foreground/40" />
+          <rect x={boxX + 36} y={rowY(i) + 3} width={[44, 60, 38, 50, 56][i]} height="3" className="fill-foreground/15" />
+        </g>
+      ))}
+      <Label x={boxX + boxW / 2} y={boxY + 192}>{list}</Label>
+    </Frame>
+  );
+};
+
+// 3b. Copy: an email with a real subject and a personalized opening on
+//     top; below, two variant boxes. B replies better, so it's the
+//     one selected
+const Sans = ({ x, y, children, className = "fill-body", size = 13, weight = 400 }) => (
+  <text x={x} y={y} className={`font-sans ${className}`} style={{ fontSize: size, fontWeight: weight }}>
+    {children}
+  </text>
+);
+
+export const CopyVisual = ({
+  subject = "Subject",
+  subjectText = "Your 3 open SDR roles",
+  greeting = "Hi Dana,",
+  personalText = "saw Northwind has three open SDR roles.",
+  personal = "Personalized",
+  variant = "Variant",
+  rates = ["2.4%", "4.6%"],
+  label = "An email with a personalized opening, tested as two variants; variant B replies better and is selected",
+}) => {
+  const x = 40;
+  const w = 400;
+  const gap = 16;
+  const boxW = (w - gap) / 2;
+  const by = 146;
+  const bh = 56;
+  const bx0 = x;
+  return (
+    <Frame label={label}>
+      {/* Email */}
+      <rect x={x} y={4} width={w} height={126} className="fill-background stroke-foreground/30" />
+      <Label x={x + 16} y={32} anchor="start">{subject}</Label>
+      <Sans x={x + 96} y={32} className="fill-foreground" weight={500}>{subjectText}</Sans>
+      <path d={`M${x + 16} 46H${x + w - 16}`} className="stroke-foreground/10" />
+      <Sans x={x + 16} y={70}>{greeting}</Sans>
+      {/* Personalized part, highlighted */}
+      <rect x={x + 12} y={82} width={w - 24} height="30" className="fill-brand/10" />
+      <path d={`M${x + 12} 82V112`} className="stroke-brand" strokeWidth="2" />
+      <Sans x={x + 20} y={102} className="fill-foreground">{personalText}</Sans>
+      <Label x={x + w - 16} y={74} anchor="end" className="fill-brand">{personal}</Label>
+
+      {/* Two variants */}
+      {["A", "B"].map((name, i) => {
+        const bx = bx0 + i * (boxW + gap);
+        const on = i === 1;
+        return (
+          <g key={name}>
+            <rect x={bx} y={by} width={boxW} height={bh} className={on ? "fill-brand/10 stroke-brand" : "fill-background stroke-foreground/30"} />
+            <Label x={bx + 12} y={by + 19} anchor="start" className={on ? "fill-brand" : "fill-muted"}>
+              {`${variant} ${name}`}
+            </Label>
+            <text x={bx + 12} y={by + 42} className={`font-mono ${on ? "fill-brand" : "fill-foreground/50"}`} style={{ fontSize: 18, fontWeight: 500 }}>
+              {rates[i]}
+            </text>
+            {on && (
+              <g>
+                <rect x={bx + boxW - 26} y={by + 12} width="14" height="14" className="fill-brand" />
+                <path d={`M${bx + boxW - 22.5} ${by + 19}l2.5 2.5l4.5 -4.5`} className="fill-none stroke-background" strokeWidth="1.8" />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </Frame>
+  );
+};
+
+// 5. Meetings: a week of your calendar with booked calls in it, and a
+//    feedback line underneath leading back to signals and copy
+export const MeetingVisual = ({
+  title = "Your calendar",
+  days = ["Mon", "Tue", "Wed", "Thu", "Fri"],
+  times = ["10:00", "12:00", "14:00", "16:00"],
+  // [day, slot, name, company]
+  calls = [
+    [0, 0, "Dana Ruiz", "Northwind"],
+    [1, 2, "Tom Becker", "Lumen"],
+    [2, 1, "Sara Lind", "Brightline"],
+    [3, 3, "Jonas Wolf", "Kestrel"],
+    [4, 0, "Mia Chen", "Halcyon"],
+  ],
+  feedback = "Feedback to Signals & Copy",
+  label = "A week of your calendar with booked sales calls; what's learned on them feeds back into signals and copy",
+}) => {
+  const x = 20;
+  const w = 440;
+  const gutter = 44;
+  const colW = (w - gutter) / days.length;
+  const top = 8;
+  const headH = 28;
+  const dayH = 22;
+  const slotH = 36;
+  const gridY = top + headH + dayH;
+  const h = headH + dayH + slotH * times.length;
+  return (
+    <Frame label={label}>
+      <rect x={x} y={top} width={w} height={h} className="fill-background stroke-foreground/30" />
+      <rect x={x + 14} y={top + 10} width="8" height="8" className="fill-brand" />
+      <Sans x={x + 30} y={top + 19} size={12} weight={600} className="fill-foreground">{title}</Sans>
+      <path d={`M${x} ${top + headH}H${x + w}`} className="stroke-foreground/15" />
+
+      {days.map((d, i) => (
+        <Label key={d} x={x + gutter + i * colW + colW / 2} y={top + headH + 15} size={9}>{d}</Label>
+      ))}
+      <path d={`M${x} ${gridY}H${x + w}`} className="stroke-foreground/10" />
+      {times.map((t, k) => (
+        <g key={t}>
+          <Label x={x + 10} y={gridY + k * slotH + 13} anchor="start" size={8.5}>{t}</Label>
+          {k > 0 && <path d={`M${x + gutter} ${gridY + k * slotH}H${x + w}`} className="stroke-foreground/10" />}
+        </g>
+      ))}
+      {days.map((_, i) => (
+        <path key={i} d={`M${x + gutter + i * colW} ${gridY}V${top + h}`} className="stroke-foreground/10" />
+      ))}
+
+      {/* Booked calls */}
+      {calls.map(([d, k, name, company]) => {
+        const cx = x + gutter + d * colW + 3;
+        const cy = gridY + k * slotH + 3;
+        return (
+          <g key={name}>
+            <rect x={cx} y={cy} width={colW - 6} height={slotH - 6} className="fill-brand/10" />
+            <path d={`M${cx} ${cy}V${cy + slotH - 6}`} className="stroke-brand" strokeWidth="2" />
+            <Sans x={cx + 7} y={cy + 13} size={9.5} weight={600} className="fill-brand">{name}</Sans>
+            <Sans x={cx + 7} y={cy + 25} size={9} className="fill-muted">{company}</Sans>
+          </g>
+        );
+      })}
+
+      {/* Feedback back into the system */}
+      <path
+        d={`M${x + w - 10} ${top + h}V${top + h + 18}H${x + 16}`}
+        className="fill-none stroke-brand"
+        strokeDasharray="4 4"
+        strokeWidth="1.5"
+      />
+      <path d={`M${x + 22} ${top + h + 13}l-6 5l6 5`} className="fill-none stroke-brand" strokeWidth="1.5" />
+      <rect x={x + w / 2 - 100} y={top + h + 10} width="200" height="16" className="fill-background" />
+      <Label x={x + w / 2} y={top + h + 22} className="fill-brand" size={9.5}>{feedback}</Label>
+    </Frame>
+  );
+};
+
+// 3c. Infrastructure: separate sending domains, each with two inboxes
+//     under it that do the sending. One domain ran into trouble and is
+//     replaced, its inboxes paused
+export const DomainsVisual = ({
+  domains = ["getacme.com", "acmehq.com", "tryacme.com"],
+  people = ["anna", "ben"],
+  sending = "Sending",
+  paused = "Paused",
+  replaced = "Replaced",
+  label = "Separate sending domains, each with two inboxes that send the emails",
+}) => {
+  const colW = 138;
+  const gap = 12;
+  const x0 = (W - (3 * colW + 2 * gap)) / 2;
+  const dy = 22; // domain card top
+  const dh = 40;
+  const iy = [98, 156]; // inbox card tops
+  const ih = 44;
+  return (
+    <Frame label={label}>
+      {domains.map((d, i) => {
+        const x = x0 + i * (colW + gap);
+        const bad = false;
+        const stem = x + 14;
+        return (
+          <g key={d} opacity={bad ? 0.9 : 1}>
+            {/* Domain */}
+            <rect
+              x={x}
+              y={dy}
+              width={colW}
+              height={dh}
+              className={bad ? "fill-background" : "fill-background stroke-foreground/40"}
+              stroke={bad ? CORAL : undefined}
+              strokeDasharray={bad ? "4 3" : undefined}
+            />
+            <rect x={x + 12} y={dy + dh / 2 - 4} width="8" height="8" className={bad ? "" : "fill-brand"} fill={bad ? CORAL : undefined} />
+            <Sans x={x + 28} y={dy + dh / 2 + 4.5} size={12} weight={500} className={bad ? "fill-muted line-through" : "fill-foreground"}>
+              {d}
+            </Sans>
+            {bad && (
+              <Label x={x + colW} y={dy - 8} anchor="end" className="fill-[#f96d57]" size={9}>{replaced}</Label>
+            )}
+
+            {/* Branches to its inboxes */}
+            <path
+              d={`M${stem} ${dy + dh}V${iy[1] + ih / 2}${iy.map((y) => `M${stem} ${y + ih / 2}H${x + 26}`).join("")}`}
+              className="fill-none stroke-foreground/25"
+            />
+
+            {/* Inboxes */}
+            {iy.map((y, k) => (
+              <g key={y}>
+                <rect x={x + 26} y={y} width={colW - 26} height={ih} className={bad ? "fill-background stroke-foreground/15" : "fill-background stroke-foreground/30"} />
+                <Sans x={x + 35} y={y + 18} size={9.5} className={bad ? "fill-muted" : "fill-foreground"}>
+                  {`${people[k]}@${d}`}
+                </Sans>
+                <rect x={x + 36} y={y + 27} width="6" height="6" className={bad ? "fill-foreground/20" : "fill-brand"} />
+                <Label x={x + 48} y={y + 33} anchor="start" size={8.5} className={bad ? "fill-muted" : "fill-brand"}>
+                  {bad ? paused : sending}
+                </Label>
+              </g>
+            ))}
+          </g>
+        );
+      })}
+    </Frame>
+  );
+};
+
+// One message in the reply thread
+const ThreadMsg = ({ x, w, y, name, time, text, mine }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={78} className={mine ? "fill-brand/10 stroke-brand" : "fill-background stroke-foreground/30"} />
+    <rect x={x + 16} y={y + 20} width="8" height="8" className={mine ? "fill-brand" : "fill-foreground/30"} />
+    <Sans x={x + 34} y={y + 29} className="fill-foreground" weight={600}>{name}</Sans>
+    <Label x={x + w - 16} y={y + 28} anchor="end">{time}</Label>
+    <Sans x={x + 34} y={y + 51}>{text[0]}</Sans>
+    <Sans x={x + 34} y={y + 67}>{text[1]}</Sans>
+  </g>
+);
+
+// 4b. Replies: a prospect's reply and our answer twelve minutes later
+export const ThreadVisual = ({
+  them = "Dana Ruiz",
+  themTime = "09:12",
+  themText = ["Sounds interesting. What would", "this look like for us?"],
+  us = "You",
+  usTime = "09:24",
+  usText = ["Happy to walk you through it.", "Would Thursday at 2pm work?"],
+  gapLabel = "Answered in 12 min",
+  label = "A prospect replies and gets an answer twelve minutes later",
+}) => {
+  const x = 40;
+  const w = 400;
+  return (
+    <Frame label={label}>
+      <ThreadMsg x={x} w={w} y={6} name={them} time={themTime} text={themText} />
+      {/* Time between the two */}
+      <path d={`M${x + 20} 84V146`} className="stroke-foreground/25" strokeDasharray="3 4" />
+      <rect x={x + 30} y={104} width="150" height="22" className="fill-background" />
+      <Label x={x + 34} y={119} anchor="start" className="fill-brand">{gapLabel}</Label>
+      <ThreadMsg x={x} w={w} y={146} name={us} time={usTime} text={usText} mine />
+    </Frame>
+  );
+};

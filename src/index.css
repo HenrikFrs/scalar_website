@@ -284,9 +284,9 @@
     letter-spacing: 0;
   }
 
-  /* Pill buttons */
+  /* Buttons, with the same soft 8px corners as the boxes */
   .btn {
-    @apply btn-label inline-flex items-center justify-center gap-2 rounded-full h-[48px] px-6 cursor-pointer;
+    @apply btn-label inline-flex items-center justify-center gap-2 rounded-[8px] h-[48px] px-6 cursor-pointer;
   }
 
   /* Soft shadow at rest; the whole surface turns slightly lighter on hover */

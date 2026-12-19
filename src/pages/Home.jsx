@@ -1,19 +1,21 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Check, Minus, Plus } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import { MagneticButton } from "../components/Header";
 import HeroGrid from "../components/HeroGrid";
 import { Section, SectionBorder, SectionHeader } from "../components/ui";
 import { CAL_SECTION_ID } from "../lib/cal";
 import { SystemSteps } from "../components/System";
+import CampaignResults from "../components/CampaignResults";
 import LiveReplies from "../components/LiveReplies";
 import Testimonials from "../components/Testimonials";
 import {
-  InfraVisual,
-  MessagingVisual,
-  ReplyVisual,
-  TargetingVisual,
+  CopyVisual,
+  DomainsVisual,
+  ThreadVisual,
+  MeetingVisual,
+  ListVisual,
 } from "../components/SystemVisuals";
 import { home } from "../content/home";
 
@@ -168,7 +170,22 @@ const Onboarding = ({ t, id }) => {
             <div key={step.day} className="p-6 md:p-8 flex flex-col gap-2">
               <span className="type-stat text-foreground mb-6">{step.day}</span>
               <p className="type-title-lg text-heading">{step.title}</p>
-              <p className="type-body text-body">{step.description}</p>
+              {step.bullets ? (
+                <ul className="flex flex-col gap-2 mt-1">
+                  {step.bullets.map((b) => (
+                    <li key={b} className="type-body text-body flex gap-2.5">
+                      <ArrowRight
+                        size={14}
+                        strokeWidth={1.5}
+                        className="mt-[5px] flex-shrink-0 text-foreground"
+                      />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="type-body text-body">{step.description}</p>
+              )}
             </div>
           ))}
         </div>
@@ -182,10 +199,11 @@ const Onboarding = ({ t, id }) => {
 const System = ({ t, id }) => {
   const v = t.visuals;
   const visuals = {
-    infrastructure: () => <InfraVisual {...v.infrastructure} />,
-    targeting: () => <TargetingVisual {...v.targeting} />,
-    messaging: () => <MessagingVisual {...v.messaging} />,
-    reply: () => <ReplyVisual {...v.reply} />,
+    infrastructure: () => <DomainsVisual {...v.infrastructure} />,
+    targeting: () => <ListVisual {...v.targeting} />,
+    messaging: () => <CopyVisual {...v.messaging} />,
+    reply: () => <ThreadVisual {...v.reply} />,
+    meetings: () => <MeetingVisual {...v.meetings} />,
   };
 
   return (
@@ -202,6 +220,7 @@ const System = ({ t, id }) => {
         details={t.details}
         detailLabels={t.detailLabels}
         moreLabel={t.moreLabel}
+        showMore={false} // "Learn more" pop-ups hidden for now
       />
     </Section>
   );
@@ -323,9 +342,9 @@ const FAQ = ({ t }) => {
 
 const Home = ({ lang = "en" }) => {
   const t = home[lang];
-  // Section ids in this language, by role: system, services, process
-  const [system, services, process] = t.nav.map(({ id }) => id);
-  const ids = { system, services, process };
+  // Section ids in this language, by role: system, process
+  const [system, process] = t.nav.map(({ id }) => id);
+  const ids = { system, process };
 
   // Layout effect, so the tab title is right before the first paint
   useLayoutEffect(() => {
@@ -340,8 +359,14 @@ const Home = ({ lang = "en" }) => {
     <>
       <Hero t={t.hero} cta={t.cta} />
       <System t={t.system} id={ids.system} />
-      <Services t={t.services} id={ids.services} />
       <Onboarding t={t.onboarding} id={ids.process} />
+      <CampaignResults
+        items={t.results.items}
+        eyebrow={t.results.eyebrow}
+        title={t.results.title}
+        accent={t.results.accent}
+        compact
+      />
       {/* Without `replies`, it shows the cold email replies */}
       <LiveReplies {...t.replies} />
       <Testimonials {...t.testimonials} />
